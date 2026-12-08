@@ -1,43 +1,50 @@
 # BSDB – Big Search Database
 
-Search & Destroy stats site with a built-in scoreboard analyzer. Runs entirely on GitHub Pages: no server.
+Search & Destroy stats site with a built-in scoreboard analyzer. Runs on GitHub Pages.
 
 - `index.html` is the whole site.
-- `data.json` is the database (matches, weights, aliases, stat edits). The site commits to it when you save.
+- `data.json` is the database (matches, weights, aliases, stat edits).
+- `worker.js` is a tiny Cloudflare Worker that lets **anyone** add a match by hand without your GitHub token.
 
-## Setup (about 10 minutes)
+## Who can do what
+| | Visitors | You (admin, logged in) |
+|---|---|---|
+| View leaderboard, maps, matches | yes | yes |
+| Add a match by hand | **yes** (instantly live) | yes |
+| Upload a screenshot to the analyzer | no, shows the login page | yes |
+| Edit/delete matches, manage players, weights | no | yes |
 
-### 1. Create the repo and turn on Pages
-1. On GitHub, create a new **public** repository (e.g. `bsdb`).
-2. Upload `index.html` and `data.json` to the root of the repo.
-3. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then Save.
-4. After a minute your site is live at `https://YOUR-USERNAME.github.io/bsdb/`.
+Visitors only ever see the login page if they try to drop in a screenshot.
 
-### 2. Make a GitHub token (lets the site save)
-1. GitHub → your profile picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-2. **Repository access:** *Only select repositories* → choose your BSDB repo.
-3. **Permissions → Repository permissions → Contents: Read and write.**
-4. Generate it and copy the token (starts with `github_pat_`).
+## Setup
 
-### 3. Get an Anthropic API key (powers the screenshot analyzer)
-1. Create a key at console.anthropic.com. API usage is billed separately from a Claude subscription; each scoreboard scan costs a few cents or less.
-2. Set a monthly spend limit on the key's workspace.
+### 1. Repo and Pages
+1. Create a **public** GitHub repo (e.g. `bsdb`) and upload `index.html` and `data.json` to the root.
+2. **Settings → Pages → Deploy from a branch → main / (root)**. Your site: `https://YOUR-USERNAME.github.io/bsdb/`.
 
-### 4. Connect the site
-1. Open your site, click **Admin Login**.
-2. The repo field fills in automatically on `github.io` (check it reads `owner/name`).
-3. Paste the GitHub token and the Anthropic API key, then **Save & reload**.
+### 2. GitHub token
+GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository access: **only your BSDB repo**. Permissions: **Contents: Read and write**. Copy it (`github_pat_…`). You will use this token twice: in your admin login and in the Worker.
 
-You now see **Upload Match**, **Admin** and **Settings** tabs. Visitors see only Leaderboard, Maps and Matches.
+### 3. Cloudflare Worker (lets visitors add matches)
+1. Make a free account at cloudflare.com → **Workers & Pages → Create → Create Worker**, name it `bsdb-submit`, **Deploy**, then **Edit code**.
+2. Replace the code with the contents of `worker.js`, **Deploy**.
+3. Worker **Settings → Variables and Secrets**, add:
+   - `GITHUB_TOKEN` (type **Secret**): your token
+   - `REPO`: `yourname/bsdb`
+   - `ALLOWED_ORIGIN`: `https://YOUR-USERNAME.github.io` (no path, no trailing slash)
+   - optional: `BRANCH` (default `main`), `DATA_PATH` (default `data.json`)
+4. Copy the Worker URL (`https://bsdb-submit.YOURNAME.workers.dev`).
+5. In your repo, edit `index.html` and paste it into the line `const SUBMIT_URL='';`, e.g. `const SUBMIT_URL='https://bsdb-submit.yourname.workers.dev';`. Commit.
 
-## Using it
-- **Upload Match:** drop in a final scoreboard screenshot, review the numbers, confirm. Each save is a commit to `data.json`.
-- Deaths default to a **0 weight** in rankings (many scoreboards don't show deaths). Change weights under **Admin**.
-- Visitors see new data about a minute after each save, once GitHub Pages rebuilds. You see changes instantly.
+### 4. Anthropic API key (analyzer, admin only)
+Create a key at console.anthropic.com (billed separately from a Claude subscription, a few cents per scan at most). Set a monthly spend limit.
 
-## Things to know
-- **Keys stay in your browser.** The token and API key are stored in this browser's local storage and sent only to GitHub and Anthropic. Never commit them to the repo, and only log in on devices you trust. Click **Disconnect this browser** to remove them.
-- **One admin at a time.** The site saves its whole data file, so if two admins edit at once, the later save wins. Refresh the page before you start editing.
-- **Data is public.** In a public repo anyone can read `data.json`. A private repo needs a paid GitHub plan to use Pages.
-- **Backup:** the Admin page has a "Download backup (JSON)" button, and `data.json` has full git history too.
-- **Analyzer model:** set in Settings (default `claude-sonnet-5-5`). Change it if Anthropic retires that model name.
+### 5. Log in as admin
+On your site go to **Add Match** and click the screenshot box. That opens the login page. Enter the repo (auto-filled), GitHub token and API key, then **Save & reload**. You now see **Admin** and **Settings** tabs, and the analyzer works. Keys are stored only in this browser.
+
+## Good to know
+- **Visitor matches go live immediately**, with no approval, and show for others about a minute later (Pages rebuild). The Worker cleans every submission (length limits, number ranges, 8 players per team) and only accepts requests from your site. Admins see "added by a visitor" on those matches and can edit or delete them.
+- **Spam:** in Cloudflare, add a free **Rate limiting rule** on the Worker (e.g. 10 requests/minute per IP). Visitors can't edit or delete anything, so the worst case is junk matches you delete.
+- **Your saves merge with visitor matches** instead of overwriting them. Matches you delete stay deleted.
+- **Updating the site:** to replace `index.html` later, re-paste your `SUBMIT_URL` line afterward. Never upload the empty `data.json` over your real one.
+- **Data and keys:** `data.json` is public in a public repo. Never commit the token or API key anywhere.

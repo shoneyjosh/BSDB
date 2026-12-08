@@ -126,13 +126,13 @@ function calc(noAdj){
 /* ---------- views ---------- */
 function setView(v,p){view=v;if(p)sel=p;render();window.scrollTo(0,0)}
 function render(){
-  const tabs=[['board','Leaderboard']];if(isAdmin)tabs.push(['upload','Upload Match']);tabs.push(['maps','Maps'],['matches','Matches']);
-  if(isAdmin)tabs.push(['admin','Admin']);tabs.push(['connect',isAdmin?'Settings':'Admin Login']);
+  const tabs=[['board','Leaderboard'],['upload','Add Match'],['maps','Maps'],['matches','Matches']];
+  if(isAdmin)tabs.push(['admin','Admin'],['connect','Settings']);
   $('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${view===k||(view==='player'&&k==='board')?'on':''}" data-v="${k}">${l}</button>`).join('');
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
   const T={board:'Player Ladder',player:'Player Profile',upload:'Upload Match',maps:'Map Stats',matches:'Match History',admin:'Admin Dashboard',connect:isAdmin?'Settings':'Admin Login'};
   let pn=T[view];if(view==='player'){const q=calc().find(x=>x.name.toLowerCase()===sel);if(q)pn=q.name}
-  $('#hero').innerHTML=`<div><div class="hl">Ladder<i>•</i><em>MW4 Search &amp; Destroy</em></div><h1>${esc(pn)}</h1></div>${view==='upload'||!isAdmin?'':'<button class="cta" id="hcta">Add Match<small>Upload a scoreboard</small></button>'}`;
+  $('#hero').innerHTML=`<div><div class="hl">Ladder<i>•</i><em>MW4 Search &amp; Destroy</em></div><h1>${esc(pn)}</h1></div>${view==='upload'?'':'<button class="cta" id="hcta">Add Match<small>Enter or upload a scoreboard</small></button>'}`;
   const hc=$('#hcta');if(hc)hc.onclick=()=>setView('upload');
   const m=$('#main');
   const fn={board:vBoard,player:vPlayer,upload:vUpload,maps:vMaps,matches:vMatches,admin:vAdmin,connect:vConnect}[view]||vBoard;
@@ -176,7 +176,7 @@ function vBoard(){
   const wl=showW?`<div style="margin-top:6px;border-top:1px solid var(--ln)">${F.map(([f,l])=>`<div class="dr"><span>${l}</span><span>${W[f]>0?'+':''}${W[f]}</span></div>`).join('')}<div class="dr"><span>Win-rate bonus</span><span>+${W.win}</span></div><div class="dr"><span>Scoring</span><span>${W.perRound?'Per round':'Per game'}</span></div></div>`:'';
   return `<div class="cols"><div>${info}
   <div class="pn"><div class="scroll st"><table><tr><th>Standings</th><th></th><th>Wins</th><th>Loss</th><th>Pct</th><th>Streak</th><th>K/D</th><th>K</th><th>D</th><th>A</th><th>Plants</th><th>Defuses</th><th>Points</th></tr>
-  ${rows||'<tr><td colspan="13" style="text-align:center;color:var(--mut);padding:40px">No matches yet.'+(isAdmin?' Use <b>Add Match</b> to upload a final scoreboard screenshot.':' Check back soon.')+'</td></tr>'}</table></div></div></div>
+  ${rows||'<tr><td colspan="13" style="text-align:center;color:var(--mut);padding:40px">No matches yet. Use <b>Add Match</b> to enter the first one.</td></tr>'}</table></div></div></div>
   <div class="pn dp"><h3>Ladder Details</h3>
   <div class="dr"><span>Game</span><span>MW4 Search &amp; Destroy</span></div>
   <div class="dr"><span>Total Players</span><span>${L.length.toLocaleString()}</span></div>
@@ -186,7 +186,7 @@ function vBoard(){
   <div class="dr"><span>Last Match</span><span>${last}</span></div>
   <div class="dr"><span>Games to Rank</span><span>${W.min}</span></div>
   <button class="btn ghost wide" id="tw">${showW?'Hide':'View'} Scoring Weights</button>${wl}
-  ${isAdmin?'<button class="btn ghost wide" id="up">Upload Match</button>':''}</div></div>`;
+  <button class="btn ghost wide" id="up">Add Match</button></div></div>`;
 }
 
 function vPlayer(){
@@ -218,7 +218,7 @@ function vMatches(){
   const ms=[...matches].sort((a,b)=>b.ts-a.ts);
   return `<h2>Match History</h2>${ms.map(m=>{const t=x=>(m['t'+x]||[]).map(p=>`<tr><td colspan="2">${pl(canon(p.name))}</td><td>${p.k}</td><td>${p.d??'–'}</td><td>${p.a}</td><td>${p.p}</td><td>${p.df}</td></tr>`).join('');
   const head=`<tr><th colspan="2">Player</th><th>K</th><th>D</th><th>A</th><th>Pl</th><th>Df</th></tr>`;
-  return `<div class="card"><div class="row"><b>${esc(m.map||'Unknown map')}</b><span class="sc">${m.sa} – ${m.sb}</span><span class="m">${new Date(m.ts).toLocaleString()}</span>${isAdmin?`<button class="btn ghost" data-edit="${m.id}">Edit</button><button class="btn ghost" data-del="${m.id}">Delete</button>`:''}</div>
+  return `<div class="card"><div class="row"><b>${esc(m.map||'Unknown map')}</b><span class="sc">${m.sa} – ${m.sb}</span><span class="m">${new Date(m.ts).toLocaleString()}${isAdmin&&m.by?' · added by a visitor':''}</span>${isAdmin?`<button class="btn ghost" data-edit="${m.id}">Edit</button><button class="btn ghost" data-del="${m.id}">Delete</button>`:''}</div>
   <div class="grid2"><div class="scroll"><table>${head}${t('A')}</table></div><div class="scroll"><table>${head}${t('B')}</table></div></div></div>`}).join('')||'<div class="card">No matches stored.</div>'}`;
 }
 
@@ -267,7 +267,7 @@ function vAdmin(){
 }
 
 /* ---------- upload / analysis ---------- */
-const blank=()=>({map:'',sa:0,sb:0,tA:[0,1,2,3].map(()=>({name:'',k:0,d:0,a:0,p:0,df:0})),tB:[0,1,2,3].map(()=>({name:'',k:0,d:0,a:0,p:0,df:0}))});
+const blank=()=>({map:'',sa:0,sb:0,tA:[0,1,2,3].map(()=>({name:'',k:0,d:null,a:0,p:0,df:0})),tB:[0,1,2,3].map(()=>({name:'',k:0,d:null,a:0,p:0,df:0}))});
 function vUpload(){
   const known=calc().map(o=>o.name),sg=[];
   if(draft)for(const t of['A','B'])draft['t'+t].forEach((p,i)=>{if(p.keep)return;const q=suggest(p.name,known);if(q)sg.push({t,i,name:p.name,s:q})});
@@ -277,14 +277,15 @@ function vUpload(){
     document.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{const x=sg[+b.dataset.keep];draft['t'+x.t][x.i].keep=true;render()});
     document.querySelectorAll('[data-al]').forEach(b=>b.onclick=async()=>{const x=sg[+b.dataset.al];await addAlias(x.name,x.s);draft['t'+x.t][x.i].name=x.s;note='Alias saved: "'+x.name+'" will always map to '+x.s+'.';render()});
     const dz=$('#dz'),fi=$('#fi');
-    if(dz){dz.onclick=()=>fi.click();
+    const needLogin=()=>{note='Log in to analyze screenshots. Anyone can still enter a match by hand with the form below.';view='connect';render();window.scrollTo(0,0)};
+    if(dz){dz.onclick=()=>canAnalyze()?fi.click():needLogin();
       dz.ondragover=e=>{e.preventDefault();dz.classList.add('h')};dz.ondragleave=()=>dz.classList.remove('h');
-      dz.ondrop=e=>{e.preventDefault();dz.classList.remove('h');if(e.dataTransfer.files[0])analyze(e.dataTransfer.files[0])};
+      dz.ondrop=e=>{e.preventDefault();dz.classList.remove('h');if(!canAnalyze())return needLogin();if(e.dataTransfer.files[0])analyze(e.dataTransfer.files[0])};
       fi.onchange=()=>fi.files[0]&&analyze(fi.files[0]);}
     if(draft){
-      document.querySelectorAll('[data-t]').forEach(i=>{i.oninput=()=>{const r=draft['t'+i.dataset.t][+i.dataset.i];r[i.dataset.f]=i.dataset.f==='name'?i.value:(i.value===''&&i.dataset.f==='d'?null:(+i.value||0));if(i.dataset.f==='name')r.keep=false};i.onchange=()=>{if(i.dataset.f==='name')render()}});
+      document.querySelectorAll('[data-t]').forEach(i=>{i.oninput=()=>{const r=draft['t'+i.dataset.t][+i.dataset.i];r[i.dataset.f]=i.dataset.f==='name'?i.value:(i.value===''&&i.dataset.f==='d'?null:(+i.value||0));if(i.dataset.f==='name')r.keep=false};i.onchange=()=>{if(i.dataset.f!=='name')return;const t=i.dataset.t,ix=+i.dataset.i,had=sg.some(x=>x.t===t&&x.i===ix),now=!!suggest(i.value,known)&&!draft['t'+t][ix].keep;if(had||now)render()}});
       $('#dm').oninput=e=>draft.map=e.target.value;$('#dsa').oninput=e=>draft.sa=+e.target.value||0;$('#dsb').oninput=e=>draft.sb=+e.target.value||0;
-      document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{draft['t'+b.dataset.add].push({name:'',k:0,d:0,a:0,p:0,df:0});render()});
+      document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{draft['t'+b.dataset.add].push({name:'',k:0,d:null,a:0,p:0,df:0});render()});
       $('#dsave').onclick=saveDraft;$('#dcancel').onclick=()=>{draft=null;editId=null;render()};
     }
   };
@@ -292,8 +293,8 @@ function vUpload(){
   ${draft['t'+t].map((p,i)=>`<tr><td colspan="2"><input class="nm" data-t="${t}" data-i="${i}" data-f="name" value="${esc(p.name)}"></td>${F.map(([f])=>`<td><input type="number" data-t="${t}" data-i="${i}" data-f="${f}" value="${p[f]==null?'':(+p[f]||0)}"></td>`).join('')}</tr>`).join('')}</table>
   <button class="btn ghost" data-add="${t}" style="margin-top:6px">+ Row</button></div>`;
   return `<h2>Upload Match</h2>
-  ${draft?'':`<div class="card"><div class="drop" id="dz">${busy?'Reading scoreboard…':'Drop a final S&amp;D scoreboard screenshot here, or tap to choose'}</div><input id="fi" type="file" accept="image/*" hidden>
-  <p class="m">Claude reads the image and fills in every player's stats. You review and correct before anything is saved.</p><button class="btn ghost" onclick="draft=blank();render()">Enter manually instead</button></div>`}
+  ${draft?'':`<div class="card"><div class="drop" id="dz">${busy?'Reading scoreboard…':'Drop a final S&amp;D scoreboard screenshot here, or tap to choose'+(canAnalyze()?'':' <span class="m">(admin login required)</span>')}</div><input id="fi" type="file" accept="image/*" hidden>
+  <p class="m">Claude reads the image and fills in every player's stats. You review and correct before anything is saved.</p><button class="btn" onclick="draft=blank();render()">Enter a match manually</button></div>`}
   ${draft?`<div class="card"><div class="row"><label>Map <input id="dm" value="${esc(draft.map)}" list="ml" placeholder="Map name"></label>
   <label>Team A rounds <input id="dsa" type="number" style="width:70px" value="${draft.sa}"></label><label>Team B rounds <input id="dsb" type="number" style="width:70px" value="${draft.sb}"></label></div>
   <datalist id="ml">${[...new Set(matches.map(m=>m.map).filter(Boolean))].map(m=>`<option value="${esc(m)}">`).join('')}</datalist>
@@ -353,7 +354,7 @@ async function saveDraft(){
   const old=editId?matches.find(x=>x.id===editId):null;
   const m={id:editId||Date.now().toString(36),ts:old?old.ts:Date.now(),map:draft.map.trim()||'Unknown',sa:draft.sa,sb:draft.sb,tA:clean(draft.tA),tB:clean(draft.tB)};
   if(!m.tA.length&&!m.tB.length){note='Add at least one player name.';return render()}
-  try{await putMatch(m);note=editId?'Match updated.':'Match saved.'}catch(e){note='Save failed: '+(e.message||e.code);return render()}
+  try{if(isAdmin)await putMatch(m);else await submitMatch(m);note=editId?'Match updated.':isAdmin?'Match saved.':'Match added. It is live now and will show for everyone within about a minute.'}catch(e){note='Save failed: '+(e.message||e.code);return render()}
   draft=null;editId=null;setView(editId===null&&old?'matches':'board');
 }
 async function delMatch(id){
@@ -363,6 +364,16 @@ async function delMatch(id){
 
 /* ---------- GitHub storage + analyzer ---------- */
 const CK='bsdb_cfg';
+const SUBMIT_URL='';/* paste your Cloudflare Worker URL here so visitors can submit matches (see README) */
+const canAnalyze=()=>!!(isAdmin&&sampleFn);
+const DELETED=new Set();
+async function submitMatch(m){
+  if(!SUBMIT_URL)throw new Error('Match submissions are not set up on this site yet.');
+  const {id,...body}=m;
+  const r=await fetch(SUBMIT_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('HTTP '+r.status));
+  DATA.matches[d.id||id]={...body,by:'visitor',ts:d.ts||m.ts};fire('matches');
+}
 let CFG={repo:'',branch:'main',path:'data.json',token:'',apiKey:'',model:'claude-sonnet-5-5'};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem(CK)||'{}'))}catch(e){}
 if(!CFG.repo&&/\.github\.io$/.test(location.hostname)){const o=location.hostname.split('.')[0],seg=location.pathname.split('/')[1];CFG.repo=o+'/'+(seg&&!/\.\w+$/.test(seg)?seg:o+'.github.io')}
@@ -381,7 +392,9 @@ async function runCommit(){
   committing=true;pend=false;
   try{
     const H={Authorization:'Bearer '+CFG.token,Accept:'application/vnd.github+json'},u=`https://api.github.com/repos/${CFG.repo}/contents/${CFG.path}`;
-    let sha;const gr=await fetch(u+'?ref='+encodeURIComponent(CFG.branch),{headers:H,cache:'no-store'});if(gr.ok)sha=(await gr.json()).sha;
+    let sha;const gr=await fetch(u+'?ref='+encodeURIComponent(CFG.branch),{headers:H,cache:'no-store'});
+    if(gr.ok){const j=await gr.json();sha=j.sha;
+      try{if(j.content){const rem=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));let n=0;for(const [id,m] of Object.entries(rem.matches||{}))if(!DATA.matches[id]&&!DELETED.has(id)){DATA.matches[id]=m;n++}if(n)fire('matches')}}catch(e){}}
     const body={message:'BSDB: update stats',content:btoa(unescape(encodeURIComponent(JSON.stringify(DATA,null,1)))),branch:CFG.branch};if(sha)body.sha=sha;
     const r=await fetch(u,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||('HTTP '+r.status))}
@@ -394,7 +407,7 @@ function mkDb(){return{
   doc:p=>{const [c,id]=p.split('/');return{
     onSnapshot:cb=>{(LC[id]=LC[id]||[]).push(cb);cb(snapC(id))},
     set:async d=>{if(c==='matches')DATA.matches[id]=clone(d);else DATA.config[id]=clone(d);fire(c,id);queueCommit()},
-    delete:async()=>{delete DATA.matches[id];fire(c,id);queueCommit()}}}}}
+    delete:async()=>{DELETED.add(id);delete DATA.matches[id];fire(c,id);queueCommit()}}}}}
 function mkSample(){return{json:async(prompt,o)=>{
   const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(o.images[0])});
   const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':CFG.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
@@ -416,7 +429,7 @@ function vConnect(){
       try{localStorage.setItem(CK,JSON.stringify(CFG))}catch(e){}location.reload()};
     const x=$('#cx');if(x)x.onclick=()=>{try{localStorage.removeItem(CK)}catch(e){}location.reload()};
   };
-  return `<div class="card"><h3>${isAdmin?'Admin settings':'Admin login'}</h3>
+  return `<div class="card"><h3>${isAdmin?'Admin settings':'Admin login (needed to analyze screenshots)'}</h3>
   <p class="m">Only the site owner needs this. Viewers just see the stats. Everything below is saved in <b>this browser only</b>, never in the repo, so use your own device.</p>
   <div class="w">
   <label>GitHub repo (owner/name)<input id="c_repo" value="${esc(CFG.repo)}" placeholder="yourname/bsdb"></label>
