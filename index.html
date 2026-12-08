@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Search Database (BSDB)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--bg:#262a38;--hd:#1d2130;--pn:#1b1e2a;--pn2:#202537;--ln:rgba(255,255,255,.08);--tx:#fff;--mut:#8b92a8;--or:#e8440f;--or2:#ff5a24;--bl:#2f6bed;--ok:#1fd04a;--bad:#ff3b3b;--yl:#ffb81c}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--hd);border-bottom:2px solid var(--bl);display:flex;align-items:center;gap:30px;padding:0 max(16px,calc((100% - 1200px)/2));flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo b{font:italic 800 28px/1 Montserrat,Arial,sans-serif;letter-spacing:-1px;color:#fff;transform:skewX(-4deg)}
+.logo span{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);line-height:1.3;border-left:1px solid var(--ln);padding-left:10px}
+.logo small{display:block;font-size:inherit}
+#nav{display:flex;gap:4px;overflow-x:auto}
+#nav button{background:none;border:0;border-bottom:3px solid transparent;color:#fff;font:700 13px Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:26px 14px 23px;cursor:pointer;white-space:nowrap;opacity:.75}
+#nav button:hover{opacity:1}#nav button.on{opacity:1;border-bottom-color:var(--or)}
+#hero,main{max-width:1200px;margin:0 auto;padding-left:16px;padding-right:16px}
+#hero{padding-top:34px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hl{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}.hl i{color:var(--mut);font-style:normal;margin:0 6px}.hl em{color:#fff;font-style:normal}
+#hero h1{margin:6px 0 0;font-size:36px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.cta{background:var(--or);border:0;border-radius:3px;color:#fff;padding:12px 34px;text-align:center;cursor:pointer;font:800 17px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cta small{display:block;font-size:13px;font-weight:500;letter-spacing:.03em;margin-top:2px}.cta:hover{background:var(--or2)}
+main{padding-top:30px;padding-bottom:80px}
+main h2{display:none}
+h3{margin:0 0 14px;padding:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ln)}
+.cols>*{min-width:0}
+.cols{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}@media(max-width:960px){.cols{grid-template-columns:1fr}}
+.pn,.card{background:var(--pn);border-radius:4px;margin-bottom:24px;padding:0}
+.card{padding:22px}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 14px;margin:0 0 0;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ph .dm{font-size:11px;font-weight:600;color:var(--mut);cursor:pointer}
+.ph .dm:hover{color:#fff}
+.pb{display:flex;gap:16px;align-items:center;padding:16px 22px 24px;border-top:1px solid var(--ln);margin:0 22px;padding-left:0;padding-right:0;font-weight:400;line-height:1.7}
+.pb p{margin:0}
+.ic{flex:none;width:54px;height:54px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-size:26px}
+.scroll{overflow-x:auto}
+.st{padding:0 0 8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:10px 12px;white-space:nowrap}
+td{padding:14px 12px;text-align:center;white-space:nowrap;border:0}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+tr:nth-child(even) td{background:var(--pn2)}
+tr:hover td{background:#262d45}
+.rk{font-size:24px;font-weight:700;width:100px}.rk sup{font-size:12px;font-weight:500;margin-left:1px}.rk i{font-size:10px;font-style:normal;margin-left:10px;vertical-align:middle}
+.rk .up{color:var(--ok)}.rk .dn{color:var(--bad)}
+.nmw{display:flex;align-items:center;gap:12px}
+.av{width:50px;height:50px;border-radius:3px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+a.pl{color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}a.pl:hover{color:var(--or2)}
+.g{color:var(--ok);font-weight:700}.r{color:var(--bad);font-weight:700}.y{color:var(--yl);font-weight:700}.m{color:var(--mut)}
+.dr{display:flex;justify-content:space-between;gap:14px;padding:13px 0;font-size:15px}
+.dr span:first-child{color:var(--mut)}.dr span:last-child{text-align:right;font-weight:500}
+.dp{padding:20px 22px 22px}
+.dp h3{padding-bottom:16px}
+.btn{background:var(--or);color:#fff;border:0;border-radius:3px;padding:12px 20px;font:800 13px Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--or2)}
+.btn.ghost{background:transparent;border:1px solid var(--ln);color:#fff}.btn.ghost:hover{background:var(--pn2)}
+.btn.wide{width:100%;margin-top:10px}.btn:disabled{opacity:.5}
+input,select{background:#12141d;color:#fff;border:1px solid var(--ln);border-radius:3px;padding:9px 10px;font:inherit;max-width:100%}
+input:focus,select:focus{outline:2px solid var(--bl);outline-offset:-1px}
+td input{width:58px;text-align:right}td input.nm{width:150px;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.drop{border:2px dashed rgba(255,255,255,.18);padding:50px 20px;text-align:center;color:var(--mut);cursor:pointer;border-radius:4px;font-weight:600}
+.drop:hover,.drop.h{border-color:var(--or);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--pn);border-radius:4px;padding:16px;border-top:3px solid var(--or)}
+.tile b{display:block;font-size:26px;font-weight:700}.tile span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em}
+.msg{padding:14px 18px;margin-bottom:22px;border-radius:4px;background:var(--pn);border-left:4px solid var(--bl)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.w{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.w label{display:flex;flex-direction:column;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);font-weight:600}
+.w input{width:100%}
+.bar2{display:none}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--pn);border-left:4px solid var(--bl);padding:12px 16px;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:20;display:none;max-width:340px}#toast.bad{border-color:var(--bad)}#toast.ok{border-color:var(--ok)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet"></head><body>
+<header><div class="logo"><b>BSDB</b><span>Big Search<small>Database</small></span></div><nav id="nav"></nav></header>
+<div id="hero"></div>
+<div id="toast"></div>
+<main id="main"><div class="msg">Loading…</div></main>
+<script>
+const DEF={k:1,d:0,a:0.3,p:1.5,df:2,win:4,perRound:false,min:3};
+const F=[['k','Kills'],['d','Deaths'],['a','Assists'],['p','Plants'],['df','Defuses']];
+const MAPS=[];
+let matches=[],W={...DEF},db=null,isAdmin=false,view='board',sel=null,draft=null,note='',busy=false,sampleFn=null,loaded=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=(n,d=2)=>isFinite(n)?(+n).toFixed(d):'–';
+const ord=n=>{const v=n%100,x=['th','st','nd','rd'][(v-20)%10]||['th','st','nd','rd'][v]||'th';return n+'<sup>'+x+'</sup>'};
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+
+/* ---------- stats engine ---------- */
+function calc(noAdj){
+  const P={};
+  for(const m of [...matches].sort((a,b)=>a.ts-b.ts)){
+    const sa=+m.sa||0,sb=+m.sb||0,win=sa>sb?'A':sb>sa?'B':null,R=sa+sb;
+    for(const t of['A','B']){
+      const opp=t==='A'?'B':'A';
+      for(const p of m['t'+t]||[]){
+        const n=canon(p.name);if(!n)continue;
+        const o=P[n.toLowerCase()]??={name:n,m:0,w:0,l:0,k:0,d:0,a:0,p:0,df:0,r:0,dm:0,dk:0,maps:{},vs:{}};
+        const won=win===t;o.res=(o.res||'')+(win?(won?'W':'L'):'T');o.m++;if(won)o.w++;else if(win)o.l++;
+        for(const [f] of F)o[f]+=+p[f]||0;if(p.d!=null&&p.d!==''){o.dm++;o.dk+=+p.k||0}o.r+=R;
+        const mp=o.maps[m.map||'Unknown']??={m:0,w:0};mp.m++;if(won)mp.w++;
+        for(const q of m['t'+opp]||[]){const qn=canon(q.name);if(!qn)continue;
+          const v=o.vs[qn.toLowerCase()]??={name:qn,m:0,w:0};v.m++;if(won)v.w++;}
+      }
+    }
+  }
+  const list=Object.values(P);
+  for(const o of list){
+    const ad=noAdj?null:ADJ[nk(o.name)];o.adj=!!ad;if(ad){for(const f of['k','d','a','p','df','w','l'])o[f]=Math.max(0,o[f]+(ad[f]||0));o.m=Math.max(1,o.m+(ad.w||0)+(ad.l||0))}
+    const c=o.res.slice(-1);let n=0;for(let i=o.res.length-1;i>=0&&o.res[i]===c;i--)n++;o.sk=c;o.sn=n;
+    let raw=0;for(const [f] of F)raw+=o[f]*(+W[f]||0);
+    const base=W.perRound?(o.r?raw/o.r*10:0):raw/o.m;
+    o.score=base+(+W.win||0)*(o.w/o.m);
+    const kb=o.dm>0?o.dk:o.k,hasD=o.dm>0||o.d>0;o.kd=hasD?(o.d?kb/o.d:kb):NaN;o.kda=hasD?(o.d?(kb+o.a)/o.d:kb+o.a):NaN;o.kpr=o.r?o.k/o.r:0;
+    o.ranked=o.m>=(+W.min||0);
+  }
+  list.sort((a,b)=>(b.ranked-a.ranked)||b.score-a.score);
+  let i=0;for(const o of list)o.rank=o.ranked?++i:null;
+  return list;
+}
+
+/* ---------- views ---------- */
+function setView(v,p){view=v;if(p)sel=p;render();window.scrollTo(0,0)}
+function render(){
+  const tabs=[['board','Leaderboard']];if(isAdmin)tabs.push(['upload','Upload Match']);tabs.push(['maps','Maps'],['matches','Matches']);
+  if(isAdmin)tabs.push(['admin','Admin']);tabs.push(['connect',isAdmin?'Settings':'Admin Login']);
+  $('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${view===k||(view==='player'&&k==='board')?'on':''}" data-v="${k}">${l}</button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+  const T={board:'Player Ladder',player:'Player Profile',upload:'Upload Match',maps:'Map Stats',matches:'Match History',admin:'Admin Dashboard',connect:isAdmin?'Settings':'Admin Login'};
+  let pn=T[view];if(view==='player'){const q=calc().find(x=>x.name.toLowerCase()===sel);if(q)pn=q.name}
+  $('#hero').innerHTML=`<div><div class="hl">Ladder<i>•</i><em>MW4 Search &amp; Destroy</em></div><h1>${esc(pn)}</h1></div>${view==='upload'||!isAdmin?'':'<button class="cta" id="hcta">Add Match<small>Upload a scoreboard</small></button>'}`;
+  const hc=$('#hcta');if(hc)hc.onclick=()=>setView('upload');
+  const m=$('#main');
+  const fn={board:vBoard,player:vPlayer,upload:vUpload,maps:vMaps,matches:vMatches,admin:vAdmin,connect:vConnect}[view]||vBoard;
+  m.innerHTML=(note?`<div class="msg">${esc(note)}</div>`:'')+(!db&&loaded?'<div class="msg">Demo mode: shared storage unavailable, so data is not saved after you close this page.</div>':'')+fn();
+  (binders[view]||(()=>{}))();
+}
+const binders={};
+function pl(n){return `<a class="pl" data-p="${esc(n.toLowerCase())}">${esc(n)}</a>`}
+function bindLinks(){document.querySelectorAll('a.pl').forEach(a=>a.onclick=()=>setView('player',a.dataset.p))}
+
+let showW=false,hideInfo=false;
+let ALIAS=[],ADJ={},armed='',editId=null,editing='';
+async function saveAdj(){try{if(db)await db.doc('config/adjust').set({list:Object.entries(ADJ)})}catch(e){note='Could not save stat edits: '+(e.message||e.code)}}
+const nk=n=>String(n||'').trim().toLowerCase();
+function canon(n){let x=String(n||'').trim();for(let i=0;i<6;i++){const a=ALIAS.find(p=>p[0]===x.toLowerCase());if(!a||a[1].toLowerCase()===x.toLowerCase())break;x=a[1]}return x}
+const norm=s=>nk(s).replace(/[^a-z0-9]/g,'');
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>{const r=Array(n+1).fill(0);r[0]=i;return r});for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function suggest(name,known){const n=canon(name);if(!n||known.some(k=>nk(k)===nk(n)))return null;const a=norm(n);if(!a)return null;let best=null,bd=99;for(const k of known){const b=norm(k);if(!b)continue;const d=a===b?0:lev(a,b);const lim=a.length<=3?0:a.length<=5?1:2;if(d<=lim&&d<bd){bd=d;best=k}}return best}
+async function saveAliases(){try{if(db)await db.doc('config/aliases').set({list:ALIAS})}catch(e){note='Could not save aliases: '+(e.message||e.code)}}
+async function addAlias(from,to){from=nk(from);to=String(to).trim();if(!from||!to||from===nk(to)||canon(to).toLowerCase()===from)return false;ALIAS=ALIAS.filter(p=>p[0]!==from).concat([[from,to]]);await saveAliases();
+  if(ADJ[from]){const t=nk(to),a=ADJ[from],b=ADJ[t]||{};for(const f of Object.keys(a))b[f]=(b[f]||0)+a[f];ADJ[t]=b;delete ADJ[from];await saveAdj()}return true}
+async function putMatch(m){const {id,...r}=m;if(db)await db.doc('matches/'+id).set(r);else{const i=matches.findIndex(x=>x.id===id);if(i<0)matches.push(m);else matches[i]=m}}
+async function delPlayer(name){const k=nk(name);
+  for(const m of [...matches]){const A=m.tA.filter(p=>nk(canon(p.name))!==k),B=m.tB.filter(p=>nk(canon(p.name))!==k);
+    if(A.length===m.tA.length&&B.length===m.tB.length)continue;
+    try{if(!A.length&&!B.length){if(db)await db.doc('matches/'+m.id).delete();else matches=matches.filter(x=>x.id!==m.id)}else await putMatch({...m,tA:A,tB:B})}catch(e){note='Delete failed: '+(e.message||e.code)}}
+  ALIAS=ALIAS.filter(p=>p[0]!==k&&nk(p[1])!==k);await saveAliases();if(ADJ[k]){delete ADJ[k];await saveAdj()}}
+const pctd=(w,m)=>{if(!m)return '–';const v=(w/m).toFixed(3);return v.startsWith('0')?v.slice(1):v};
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
+function vBoard(){
+  const L=calc();
+  binders.board=()=>{bindLinks();const d=$('#dis');if(d)d.onclick=()=>{hideInfo=true;render()};const t=$('#tw');if(t)t.onclick=()=>{showW=!showW;render()};const u=$('#up');if(u)u.onclick=()=>setView('upload')};
+  const king=L.find(o=>o.ranked);
+  const last=matches.length?new Date(Math.max(...matches.map(m=>m.ts))).toLocaleDateString():'–';
+  const info=hideInfo?'':`<div class="pn"><div class="ph"><span>How rankings work</span><a id="dis" class="dm">DISMISS ✕</a></div><div class="pb"><div class="ic">⌖</div><p>Every player earns a rating from the stats they put up in Search &amp; Destroy: kills, assists, plants and defuses add points, deaths can subtract points if admins give them a weight, and winning adds a bonus. Admins set how much each stat is worth. Play enough games to be ranked.</p></div></div>`;
+  const rows=L.map(o=>{const hot=o.sk==='W'&&o.sn>=5;
+    return `<tr style="${o.ranked?'':'opacity:.55'}"><td class="rk">${o.rank?ord(o.rank)+`<i class="${o.sk==='L'?'dn':'up'}">${o.sk==='L'?'▼':'▲'}</i>`:'–'}</td>
+    <td><div class="nmw"><span class="av" style="background:hsl(${hue(o.name)},40%,32%)">${esc(o.name.slice(0,2).toUpperCase())}</span>${pl(o.name)}${hot?' 🔥':''}</div></td>
+    <td class="g">${o.w}</td><td class="r">${o.l}</td><td>${pctd(o.w,o.m)}</td><td class="${o.sk==='L'?'r':o.sn>=10?'y':''}">${o.sn}${o.sk==='T'?'T':o.sk}</td>
+    <td class="${isNaN(o.kd)?'m':o.kd>=1?'g':'r'}">${f1(o.kd)}</td><td>${o.k}</td><td>${o.dm||o.d?o.d:'–'}</td><td>${o.a}</td><td>${o.p}</td><td>${o.df}</td><td>${f1(o.score,1)}</td></tr>`}).join('');
+  const wl=showW?`<div style="margin-top:6px;border-top:1px solid var(--ln)">${F.map(([f,l])=>`<div class="dr"><span>${l}</span><span>${W[f]>0?'+':''}${W[f]}</span></div>`).join('')}<div class="dr"><span>Win-rate bonus</span><span>+${W.win}</span></div><div class="dr"><span>Scoring</span><span>${W.perRound?'Per round':'Per game'}</span></div></div>`:'';
+  return `<div class="cols"><div>${info}
+  <div class="pn"><div class="scroll st"><table><tr><th>Standings</th><th></th><th>Wins</th><th>Loss</th><th>Pct</th><th>Streak</th><th>K/D</th><th>K</th><th>D</th><th>A</th><th>Plants</th><th>Defuses</th><th>Points</th></tr>
+  ${rows||'<tr><td colspan="13" style="text-align:center;color:var(--mut);padding:40px">No matches yet.'+(isAdmin?' Use <b>Add Match</b> to upload a final scoreboard screenshot.':' Check back soon.')+'</td></tr>'}</table></div></div></div>
+  <div class="pn dp"><h3>Ladder Details</h3>
+  <div class="dr"><span>Game</span><span>MW4 Search &amp; Destroy</span></div>
+  <div class="dr"><span>Total Players</span><span>${L.length.toLocaleString()}</span></div>
+  <div class="dr"><span>Matches Played</span><span>${matches.length.toLocaleString()}</span></div>
+  <div class="dr"><span>Maps Played</span><span>${new Set(matches.map(m=>m.map)).size}</span></div>
+  <div class="dr"><span>Current King</span><span>${king?esc(king.name):'–'}</span></div>
+  <div class="dr"><span>Last Match</span><span>${last}</span></div>
+  <div class="dr"><span>Games to Rank</span><span>${W.min}</span></div>
+  <button class="btn ghost wide" id="tw">${showW?'Hide':'View'} Scoring Weights</button>${wl}
+  ${isAdmin?'<button class="btn ghost wide" id="up">Upload Match</button>':''}</div></div>`;
+}
+
+function vPlayer(){
+  const o=calc().find(x=>x.name.toLowerCase()===sel);
+  binders.player=()=>{bindLinks();const s=$('#vs');if(s)s.oninput=()=>{const q=s.value.toLowerCase();document.querySelectorAll('#vst tr.v').forEach(r=>r.style.display=r.dataset.n.includes(q)?'':'none')}};
+  if(!o)return `<h2>Player</h2><div class="card">Player not found.</div>`;
+  const mp=Object.entries(o.maps).sort((a,b)=>b[1].m-a[1].m),vs=Object.values(o.vs).sort((a,b)=>b.m-a.m);
+  return `<h2>${esc(o.name)}</h2><div class="tiles">
+  ${[['Rank',o.rank?'#'+o.rank:'Unranked'],['Rating',f1(o.score,1)],['K/D',f1(o.kd)],['Win %',pct(o.w,o.m)],['Record',o.w+'-'+o.l],['Plants',o.p],['Defuses',o.df],['K+A / D',f1(o.kda)]].map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+  <div class="grid2"><div class="card scroll"><h3 style="margin-top:0">Win rate by map</h3><table><tr><th>Map</th><th></th><th>Games</th><th>W</th><th>L</th><th>Win%</th></tr>
+  ${mp.map(([n,v])=>`<tr><td colspan="2">${esc(n)}</td><td>${v.m}</td><td>${v.w}-${v.m-v.w}</td><td class="${v.w/v.m>=.5?'g':'r'}">${pct(v.w,v.m)}</td></tr>`).join('')}</table></div>
+  <div class="card scroll"><h3 style="margin-top:0">Record vs players</h3><div class="row"><input id="vs" placeholder="Search opponent…"></div><table id="vst"><tr><th>Opponent</th><th></th><th>Games</th><th>W</th><th>L</th><th>Win%</th></tr>
+  ${vs.map(v=>`<tr class="v" data-n="${esc(v.name.toLowerCase())}"><td colspan="2">${pl(v.name)}</td><td>${v.m}</td><td>${v.w}-${v.m-v.w}</td><td class="${v.w/v.m>=.5?'g':'r'}">${pct(v.w,v.m)}</td></tr>`).join('')}</table></div></div>
+  <button class="btn ghost" onclick="setView('board')">← Back</button>`;
+}
+
+function vMaps(){
+  const M={};for(const m of matches){const k=m.map||'Unknown';const o=M[k]??={m:0,rounds:0};o.m++;o.rounds+=(+m.sa||0)+(+m.sb||0)}
+  const rows=Object.entries(M).sort((a,b)=>b[1].m-a[1].m);
+  const L=calc();
+  const best=Object.keys(M).map(mp=>{const c=L.filter(o=>o.maps[mp]&&o.maps[mp].m>=2).sort((a,b)=>b.maps[mp].w/b.maps[mp].m-a.maps[mp].w/a.maps[mp].m)[0];return [mp,c]});
+  return `<h2>Maps</h2><div class="card scroll"><table><tr><th>Map</th><th></th><th>Matches</th><th>Avg rounds</th><th>Best win rate (2+ games)</th></tr>
+  ${rows.map(([n,v],i)=>{const c=best.find(b=>b[0]===n)[1];return `<tr><td colspan="2">${esc(n)}</td><td>${v.m}</td><td>${f1(v.rounds/v.m,1)}</td><td>${c?esc(c.name)+' · '+pct(c.maps[n].w,c.maps[n].m):'–'}</td></tr>`}).join('')||'<tr><td colspan="5" class="m">No data yet.</td></tr>'}</table></div>
+  <div class="m">Open any player profile for their personal win rate on each map.</div>`;
+}
+
+function vMatches(){
+  binders.matches=()=>{bindLinks();document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const m=matches.find(x=>x.id===b.dataset.edit);draft={map:m.map,sa:m.sa,sb:m.sb,tA:m.tA.map(p=>({...p})),tB:m.tB.map(p=>({...p}))};editId=m.id;setView('upload')});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delMatch(b.dataset.del))};
+  const ms=[...matches].sort((a,b)=>b.ts-a.ts);
+  return `<h2>Match History</h2>${ms.map(m=>{const t=x=>(m['t'+x]||[]).map(p=>`<tr><td colspan="2">${pl(canon(p.name))}</td><td>${p.k}</td><td>${p.d??'–'}</td><td>${p.a}</td><td>${p.p}</td><td>${p.df}</td></tr>`).join('');
+  const head=`<tr><th colspan="2">Player</th><th>K</th><th>D</th><th>A</th><th>Pl</th><th>Df</th></tr>`;
+  return `<div class="card"><div class="row"><b>${esc(m.map||'Unknown map')}</b><span class="sc">${m.sa} – ${m.sb}</span><span class="m">${new Date(m.ts).toLocaleString()}</span>${isAdmin?`<button class="btn ghost" data-edit="${m.id}">Edit</button><button class="btn ghost" data-del="${m.id}">Delete</button>`:''}</div>
+  <div class="grid2"><div class="scroll"><table>${head}${t('A')}</table></div><div class="scroll"><table>${head}${t('B')}</table></div></div></div>`}).join('')||'<div class="card">No matches stored.</div>'}`;
+}
+
+function vAdmin(){
+  const L=calc();
+  const flash=k=>armed===k;
+  const editor=o=>`<tr><td colspan="7" style="background:var(--pn2)"><div class="w">${[['w','Wins'],['l','Losses'],['k','Kills'],['d','Deaths'],['a','Assists'],['p','Plants'],['df','Defuses']].map(([f,l])=>`<label>${l}<input type="number" min="0" data-ef="${f}" value="${o[f]}"></label>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn" data-es="${esc(o.name)}">Save stat changes</button><button class="btn ghost" data-er="${esc(o.name)}">Reset to match data</button></div><p class="m" style="margin:0">Edits are stored as adjustments on top of the match data, so future uploads still add to these totals. Map and head-to-head records come from the matches themselves and aren't affected.</p></td></tr>`;
+  binders.admin=()=>{
+    $('#sw').onclick=async()=>{
+      for(const [f] of F)W[f]=parseFloat($('#w_'+f).value)||0;
+      W.win=parseFloat($('#w_win').value)||0;W.min=parseInt($('#w_min').value)||0;W.perRound=$('#w_pr').checked;
+      try{if(db)await db.doc('config/weights').set({...W});note='Weights saved. Rankings recalculated.'}catch(e){note='Could not save weights: '+(e.message||e.code)}
+      render()};
+    $('#wr').onclick=()=>{W={...DEF};render()};
+    $('#wm').onclick=()=>{draft=blank();editId=null;setView('upload')};
+    $('#ex').onclick=()=>{const bl=new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='bsdb-backup.json';a.click();note='Backup downloaded.';render()};
+    document.querySelectorAll('[data-ren]').forEach(b=>b.onclick=async()=>{const nn=b.previousElementSibling.value.trim();if(nn&&await addAlias(b.dataset.ren,nn))note='Renamed "'+b.dataset.ren+'" to "'+nn+'". Undo it from the alias list below.';else note='That rename is not possible (same name, or it would loop).';render()});
+    document.querySelectorAll('[data-mg]').forEach(sel=>sel.onchange=async()=>{if(!sel.value)return;if(await addAlias(sel.dataset.mg,sel.value))note='Merged "'+sel.dataset.mg+'" into "'+sel.value+'". Their stats are combined. Undo it from the alias list below.';else note='Merge not possible.';render()});
+    document.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=async()=>{const k='p'+b.dataset.pdel;if(armed!==k){armed=k;return render()}armed='';await delPlayer(b.dataset.pdel);note='Removed "'+b.dataset.pdel+'" from all matches.';render()});
+    document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{editing=editing===b.dataset.ed?'':b.dataset.ed;render()});
+    document.querySelectorAll('[data-es]').forEach(b=>b.onclick=async()=>{const n=b.dataset.es,base=calc(true).find(x=>x.name===n);if(!base)return;const ad={};for(const f of['w','l','k','d','a','p','df']){const v=parseInt(document.querySelector('[data-ef="'+f+'"]').value);const d=Math.max(0,isNaN(v)?base[f]:v)-base[f];if(d)ad[f]=d}if(Object.keys(ad).length)ADJ[nk(n)]=ad;else delete ADJ[nk(n)];await saveAdj();editing='';note='Stats updated for '+n+'.';render()});
+    document.querySelectorAll('[data-er]').forEach(b=>b.onclick=async()=>{delete ADJ[nk(b.dataset.er)];await saveAdj();editing='';note='Stats for '+b.dataset.er+' reset to match data.';render()});
+    document.querySelectorAll('[data-arm]').forEach(b=>b.onclick=async()=>{ALIAS=ALIAS.filter(p=>p[0]!==b.dataset.arm);await saveAliases();note='Alias removed.';render()});
+    $('#aa').onclick=async()=>{const f=$('#af').value,t=$('#at').value;note=(await addAlias(f,t))?'Alias added.':'Alias not added (empty, same name, or it would loop).';render()};
+  };
+  return `<h2>Admin Dashboard</h2><div class="card"><h3>Ranking weights (points per stat)</h3><div class="w">
+  ${F.map(([f,l])=>`<label>${l}<input id="w_${f}" type="number" step="0.1" value="${W[f]}"></label>`).join('')}
+  <label>Win-rate bonus (×win%)<input id="w_win" type="number" step="0.5" value="${W.win}"></label>
+  <label>Min games to rank<input id="w_min" type="number" min="0" value="${W.min}"></label>
+  <label>Normalize<span style="text-transform:none;display:flex;gap:6px;align-items:center;padding:8px 0"><input id="w_pr" type="checkbox" ${W.perRound?'checked':''} style="width:auto">per round (×10)</span></label></div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="sw">Save weights</button><button class="btn ghost" id="wr">Reset defaults</button><button class="btn ghost" id="wm">Add match manually</button></div>
+  <p class="m">Use a negative weight for deaths. Per-round scoring is fairer if match lengths vary a lot.</p></div>
+  <div class="card"><h3>Manage players</h3><p class="m">Rename fixes a misspelled or changed name. Merge folds a duplicate into the real player, combining all their stats. Both are saved as aliases, so future uploads with the old name map to the right player automatically, and you can undo either below.</p>
+  <div class="scroll"><table><tr><th>Player</th><th></th><th>Games</th><th>Rename</th><th>Merge into</th><th>Stats</th><th>Remove</th></tr>
+  ${L.map(o=>`<tr><td colspan="2">${pl(o.name)}</td><td>${o.m}</td><td><input value="${esc(o.name)}" style="width:150px"> <button class="btn ghost" data-ren="${esc(o.name)}">Rename</button></td>
+  <td><select data-mg="${esc(o.name)}"><option value="">Select player…</option>${L.filter(x=>x.name!==o.name).map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select></td>
+  <td><button class="btn ghost" data-ed="${esc(o.name)}">${editing===o.name?'Close':'Edit stats'}</button>${o.adj?' <span class="y">edited</span>':''}</td>
+  <td><button class="btn ghost" data-pdel="${esc(o.name)}" ${flash('p'+o.name)?'style="background:#ff3b3b;border-color:#ff3b3b"':''}>${flash('p'+o.name)?'Confirm remove':'Remove'}</button></td></tr>${editing===o.name?editor(o):''}`).join('')||'<tr><td colspan="7" class="m" style="text-align:center;padding:24px">No players yet.</td></tr>'}</table></div>
+  <p class="m">Remove deletes the player from every match they appeared in. Click twice to confirm.</p></div>
+  <div class="card"><h3>Aliases (misread &amp; alternate names)</h3>
+  <div class="row"><input id="af" placeholder="Name as it appears (e.g. B_)"> <span class="m">→</span> <input id="at" placeholder="Real player name"> <button class="btn" id="aa">Add alias</button></div>
+  <div class="scroll"><table><tr><th>Seen as</th><th>Counts as</th><th></th></tr>
+  ${ALIAS.map(([f,t])=>`<tr><td>${esc(f)}</td><td>${esc(t)}</td><td><button class="btn ghost" data-arm="${esc(f)}">Remove</button></td></tr>`).join('')||'<tr><td colspan="3" class="m" style="text-align:center;padding:18px">No aliases yet.</td></tr>'}</table></div></div>
+  <div class="card"><h3>Data</h3><p class="m">${matches.length} matches · ${L.length} players. Use <b>Edit</b> or <b>Delete</b> on any match in the Matches tab to fix a bad scan.</p>
+  <button class="btn ghost" id="ex">Download backup (JSON)</button></div>`;
+}
+
+/* ---------- upload / analysis ---------- */
+const blank=()=>({map:'',sa:0,sb:0,tA:[0,1,2,3].map(()=>({name:'',k:0,d:0,a:0,p:0,df:0})),tB:[0,1,2,3].map(()=>({name:'',k:0,d:0,a:0,p:0,df:0}))});
+function vUpload(){
+  const known=calc().map(o=>o.name),sg=[];
+  if(draft)for(const t of['A','B'])draft['t'+t].forEach((p,i)=>{if(p.keep)return;const q=suggest(p.name,known);if(q)sg.push({t,i,name:p.name,s:q})});
+  const sugg=sg.length?`<div class="msg"><b>Possible existing players</b> – is this the same person?${sg.map((x,n)=>`<div class="row" style="margin:10px 0 0"><span>"${esc(x.name)}" looks like <b>${esc(x.s)}</b></span><button class="btn" data-use="${n}">Use ${esc(x.s)}</button><button class="btn ghost" data-keep="${n}">Keep as new player</button>${isAdmin?`<button class="btn ghost" data-al="${n}">Always map to ${esc(x.s)}</button>`:''}</div>`).join('')}</div>`:'';
+  binders.upload=()=>{
+    document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const x=sg[+b.dataset.use];draft['t'+x.t][x.i].name=x.s;render()});
+    document.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{const x=sg[+b.dataset.keep];draft['t'+x.t][x.i].keep=true;render()});
+    document.querySelectorAll('[data-al]').forEach(b=>b.onclick=async()=>{const x=sg[+b.dataset.al];await addAlias(x.name,x.s);draft['t'+x.t][x.i].name=x.s;note='Alias saved: "'+x.name+'" will always map to '+x.s+'.';render()});
+    const dz=$('#dz'),fi=$('#fi');
+    if(dz){dz.onclick=()=>fi.click();
+      dz.ondragover=e=>{e.preventDefault();dz.classList.add('h')};dz.ondragleave=()=>dz.classList.remove('h');
+      dz.ondrop=e=>{e.preventDefault();dz.classList.remove('h');if(e.dataTransfer.files[0])analyze(e.dataTransfer.files[0])};
+      fi.onchange=()=>fi.files[0]&&analyze(fi.files[0]);}
+    if(draft){
+      document.querySelectorAll('[data-t]').forEach(i=>{i.oninput=()=>{const r=draft['t'+i.dataset.t][+i.dataset.i];r[i.dataset.f]=i.dataset.f==='name'?i.value:(i.value===''&&i.dataset.f==='d'?null:(+i.value||0));if(i.dataset.f==='name')r.keep=false};i.onchange=()=>{if(i.dataset.f==='name')render()}});
+      $('#dm').oninput=e=>draft.map=e.target.value;$('#dsa').oninput=e=>draft.sa=+e.target.value||0;$('#dsb').oninput=e=>draft.sb=+e.target.value||0;
+      document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{draft['t'+b.dataset.add].push({name:'',k:0,d:0,a:0,p:0,df:0});render()});
+      $('#dsave').onclick=saveDraft;$('#dcancel').onclick=()=>{draft=null;editId=null;render()};
+    }
+  };
+  const team=t=>`<div class="scroll"><h3>Team ${t}</h3><table><tr><th colspan="2">Player</th>${F.map(([,l])=>`<th>${l.slice(0,4)}</th>`).join('')}</tr>
+  ${draft['t'+t].map((p,i)=>`<tr><td colspan="2"><input class="nm" data-t="${t}" data-i="${i}" data-f="name" value="${esc(p.name)}"></td>${F.map(([f])=>`<td><input type="number" data-t="${t}" data-i="${i}" data-f="${f}" value="${p[f]==null?'':(+p[f]||0)}"></td>`).join('')}</tr>`).join('')}</table>
+  <button class="btn ghost" data-add="${t}" style="margin-top:6px">+ Row</button></div>`;
+  return `<h2>Upload Match</h2>
+  ${draft?'':`<div class="card"><div class="drop" id="dz">${busy?'Reading scoreboard…':'Drop a final S&amp;D scoreboard screenshot here, or tap to choose'}</div><input id="fi" type="file" accept="image/*" hidden>
+  <p class="m">Claude reads the image and fills in every player's stats. You review and correct before anything is saved.</p><button class="btn ghost" onclick="draft=blank();render()">Enter manually instead</button></div>`}
+  ${draft?`<div class="card"><div class="row"><label>Map <input id="dm" value="${esc(draft.map)}" list="ml" placeholder="Map name"></label>
+  <label>Team A rounds <input id="dsa" type="number" style="width:70px" value="${draft.sa}"></label><label>Team B rounds <input id="dsb" type="number" style="width:70px" value="${draft.sb}"></label></div>
+  <datalist id="ml">${[...new Set(matches.map(m=>m.map).filter(Boolean))].map(m=>`<option value="${esc(m)}">`).join('')}</datalist>
+  ${sugg}<div class="grid2">${team('A')}${team('B')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="dsave">${editId?'Save changes':'Confirm &amp; save match'}</button><button class="btn ghost" id="dcancel">Discard</button></div></div>`:''}`;
+}
+async function shrink(file){
+  const url=URL.createObjectURL(file);const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const s=Math.min(1,2600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.93));
+}
+async function analyze(file){
+  if(!sampleFn){note='Add your Anthropic API key in Settings to enable screenshot analysis. You can enter the match manually for now.';draft=blank();return render()}
+  busy=true;note='';render();
+  try{
+    const blob=await shrink(file);
+    const r=await sampleFn.json(`You are transcribing the final scoreboard screenshot of a Call of Duty Search & Destroy match. Do NOT interpret or calculate anything. Copy exactly what is printed.
+Return ONLY JSON, no markdown:
+{"headers":[each column header left to right, excluding the player-name column, exactly as printed; if a header is an icon, describe it, e.g. "skull icon"],
+"map":string or "","scoreA":int rounds won by Team A,"scoreB":int,
+"rows":[{"team":"A" or "B","name":gamertag exactly as shown,"cells":[the printed value under each header, as strings, same length and order as headers],
+"k":kills int,"d":deaths int,"a":assists int,"p":bomb plants int,"df":defuses int}]}
+Include every player, one row each. Team A is the team listed first/top (or the viewer's own team); Team B is the other. Put "k","d","a","p","df" in each row as your best reading of the Kills, Deaths, Assists, Plants and Defuses columns; the "cells" array must still be the raw transcription. If kills and deaths share one cell like "12/5", cells keeps "12/5" and k=12, d=5.`,{images:[blob],modelTier:'default',cache:false});
+    const num=c=>{const m=String(c??'').match(/-?\d+(\.\d+)?/);return m?+m[0]:0};
+    const g=(p,...ks)=>{for(const k of ks){const v=p[k];if(v!==undefined&&v!==null&&v!=='')return num(v)}return 0};
+    const rawH=(Array.isArray(r.headers)?r.headers:[]).map(String);
+    const H=rawH.map(h=>h.toLowerCase().replace(/[^a-z\/]/g,''));
+    const fi=re=>H.findIndex(h=>re.test(h));
+    const ik=fi(/^(k|kills?|kls|elims?|eliminations?)$/),id=fi(/^(d|deaths?|dth|dths|skull\w*)$/),ia=fi(/^(a|ast|asts|assists?)$/),ip=fi(/plant/),idf=fi(/defus/),ikd=fi(/^(kd|k\/d|kdr|kdratio)$/),ikdc=fi(/^(kills\/deaths|kd\/?kills)$/);
+    let est=false,fromCells=0;
+    const rows=(r.rows||[]).map(p=>{
+      const c=Array.isArray(p.cells)?p.cells:[];
+      const o={name:String(p.name||''),k:g(p,'k','kills'),d:g(p,'d','deaths','death'),a:g(p,'a','assists'),p:g(p,'p','plants','plant'),df:g(p,'df','defuses','defuse')};
+      if(c.length&&c.length===H.length){
+        if(ik>=0)o.k=num(c[ik]);
+        if(id>=0){o.d=num(c[id]);fromCells++}
+        if(ia>=0)o.a=num(c[ia]);if(ip>=0)o.p=num(c[ip]);if(idf>=0)o.df=num(c[idf]);
+        if(ikdc>=0){const m=String(c[ikdc]).match(/(\d+)\s*[\/-]\s*(\d+)/);if(m){o.k=+m[1];o.d=+m[2];fromCells++}}
+        if(id<0&&ikdc<0&&!o.d&&ikd>=0){const kd=parseFloat(String(c[ikd]).replace(/[^0-9.]/g,''));if(kd>0&&o.k>0){o.d=Math.round(o.k/kd);est=true}}
+      }
+      return {t:String(p.team||'A').toUpperCase()==='B'?'B':'A',o};
+    });
+    draft={map:r.map||'',sa:+r.scoreA||0,sb:+r.scoreB||0,tA:rows.filter(x=>x.t==='A').map(x=>x.o),tB:rows.filter(x=>x.t==='B').map(x=>x.o)};
+    const all=draft.tA.concat(draft.tB),noDcol=rawH.length>0&&id<0&&ikdc<0&&ikd<0;
+    if(noDcol)for(const p of all)p.d=null;
+    const noD=!noDcol&&all.length&&all.every(p=>!p.d)&&all.some(p=>p.k);
+    const hdr=rawH.length?' Columns detected: '+rawH.join(', ')+'.':' No column headers were detected.';
+    note='Scoreboard analyzed.'+hdr+(noDcol?' This scoreboard does not show deaths, so deaths were left blank and K/D will show a dash until they are entered. Fill in the Deaths column below if you know them.':'')+(est?' This scoreboard has no Deaths column, so deaths were estimated from kills ÷ K/D and may be off by one; correct them if you know the real numbers.':'')+(noD?' Deaths all came back as 0, so check the Deaths column and fill it in.':' Check every number against your screenshot, then save.');
+  }catch(e){note='Analysis failed ('+(e.code||e.message||'error')+'). You can fill the form manually.';draft=blank()}
+  busy=false;render();
+}
+async function saveDraft(){
+  const known=calc().map(o=>o.name);
+  if(['A','B'].some(t=>draft['t'+t].some(p=>!p.keep&&p.name.trim()&&suggest(p.name,known)))){note='Resolve the possible existing players first: use the existing name or keep the new one.';return render()}
+  const clean=a=>a.filter(p=>p.name.trim()).map(p=>({name:canon(p.name),k:p.k,d:p.d,a:p.a,p:p.p,df:p.df}));
+  const old=editId?matches.find(x=>x.id===editId):null;
+  const m={id:editId||Date.now().toString(36),ts:old?old.ts:Date.now(),map:draft.map.trim()||'Unknown',sa:draft.sa,sb:draft.sb,tA:clean(draft.tA),tB:clean(draft.tB)};
+  if(!m.tA.length&&!m.tB.length){note='Add at least one player name.';return render()}
+  try{await putMatch(m);note=editId?'Match updated.':'Match saved.'}catch(e){note='Save failed: '+(e.message||e.code);return render()}
+  draft=null;editId=null;setView(editId===null&&old?'matches':'board');
+}
+async function delMatch(id){
+  try{if(db)await db.doc('matches/'+id).delete();else matches=matches.filter(m=>m.id!==id);note='Match deleted.'}catch(e){note='Delete failed: '+(e.message||e.code)}
+  render();
+}
+
+/* ---------- GitHub storage + analyzer ---------- */
+const CK='bsdb_cfg';
+let CFG={repo:'',branch:'main',path:'data.json',token:'',apiKey:'',model:'claude-sonnet-5-5'};
+try{Object.assign(CFG,JSON.parse(localStorage.getItem(CK)||'{}'))}catch(e){}
+if(!CFG.repo&&/\.github\.io$/.test(location.hostname)){const o=location.hostname.split('.')[0],seg=location.pathname.split('/')[1];CFG.repo=o+'/'+(seg&&!/\.\w+$/.test(seg)?seg:o+'.github.io')}
+isAdmin=!!(CFG.token&&CFG.repo);
+let DATA={matches:{},config:{}},toastT=null;
+function toast(msg,kind){const t=$('#toast');t.textContent=msg;t.className=kind||'';t.style.display='block';clearTimeout(toastT);if(kind)toastT=setTimeout(()=>t.style.display='none',kind==='bad'?9000:3500)}
+const LM=[],LC={};
+const snapM=()=>({docs:Object.entries(DATA.matches).map(([id,d])=>({id,data:()=>d}))});
+const snapC=k=>({exists:DATA.config[k]!==undefined,data:()=>DATA.config[k]});
+const fire=(c,id)=>{if(c==='matches')LM.forEach(f=>f(snapM()));else(LC[id]||[]).forEach(f=>f(snapC(id)))};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let cq=null,pend=false,committing=false;
+function queueCommit(){if(!isAdmin)return;pend=true;clearTimeout(cq);cq=setTimeout(runCommit,700);toast('Saving to GitHub…')}
+async function runCommit(){
+  if(committing){cq=setTimeout(runCommit,500);return}
+  committing=true;pend=false;
+  try{
+    const H={Authorization:'Bearer '+CFG.token,Accept:'application/vnd.github+json'},u=`https://api.github.com/repos/${CFG.repo}/contents/${CFG.path}`;
+    let sha;const gr=await fetch(u+'?ref='+encodeURIComponent(CFG.branch),{headers:H,cache:'no-store'});if(gr.ok)sha=(await gr.json()).sha;
+    const body={message:'BSDB: update stats',content:btoa(unescape(encodeURIComponent(JSON.stringify(DATA,null,1)))),branch:CFG.branch};if(sha)body.sha=sha;
+    const r=await fetch(u,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||('HTTP '+r.status))}
+    toast('Saved to GitHub ✓','ok');
+  }catch(e){toast('GitHub save failed: '+e.message+'. Your changes are on screen only until a save succeeds.','bad')}
+  committing=false;if(pend)queueCommit();
+}
+function mkDb(){return{
+  collection:()=>({onSnapshot:cb=>{LM.push(cb);cb(snapM())}}),
+  doc:p=>{const [c,id]=p.split('/');return{
+    onSnapshot:cb=>{(LC[id]=LC[id]||[]).push(cb);cb(snapC(id))},
+    set:async d=>{if(c==='matches')DATA.matches[id]=clone(d);else DATA.config[id]=clone(d);fire(c,id);queueCommit()},
+    delete:async()=>{delete DATA.matches[id];fire(c,id);queueCommit()}}}}}
+function mkSample(){return{json:async(prompt,o)=>{
+  const b64=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(o.images[0])});
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':CFG.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:CFG.model,max_tokens:4000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:prompt}]}]})});
+  const d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||('HTTP '+r.status));
+  const t=d.content.filter(x=>x.type==='text').map(x=>x.text).join('').replace(/```json|```/g,'').trim();
+  const m=t.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:t)}}}
+async function loadData(){
+  let txt=null;
+  if(isAdmin){try{const r=await fetch(`https://api.github.com/repos/${CFG.repo}/contents/${CFG.path}?ref=${encodeURIComponent(CFG.branch)}`,{headers:{Authorization:'Bearer '+CFG.token,Accept:'application/vnd.github.raw+json'},cache:'no-store'});
+    if(r.ok)txt=await r.text();else if(r.status===401||r.status===403)note='GitHub rejected your token. Check Settings.'}catch(e){}}
+  if(txt==null){try{const r=await fetch(CFG.path+'?t='+Date.now(),{cache:'no-store'});if(r.ok)txt=await r.text()}catch(e){}}
+  try{const d=JSON.parse(txt);DATA.matches=d.matches||{};DATA.config=d.config||{}}catch(e){}
+}
+/* ---------- settings view ---------- */
+function vConnect(){
+  binders.connect=()=>{
+    $('#cs').onclick=()=>{const v=id=>$('#'+id).value.trim();CFG={repo:v('c_repo'),branch:v('c_br')||'main',path:v('c_path')||'data.json',token:v('c_tok'),apiKey:v('c_key'),model:v('c_mod')||'claude-sonnet-5-5'};
+      try{localStorage.setItem(CK,JSON.stringify(CFG))}catch(e){}location.reload()};
+    const x=$('#cx');if(x)x.onclick=()=>{try{localStorage.removeItem(CK)}catch(e){}location.reload()};
+  };
+  return `<div class="card"><h3>${isAdmin?'Admin settings':'Admin login'}</h3>
+  <p class="m">Only the site owner needs this. Viewers just see the stats. Everything below is saved in <b>this browser only</b>, never in the repo, so use your own device.</p>
+  <div class="w">
+  <label>GitHub repo (owner/name)<input id="c_repo" value="${esc(CFG.repo)}" placeholder="yourname/bsdb"></label>
+  <label>Branch<input id="c_br" value="${esc(CFG.branch)}"></label>
+  <label>Data file<input id="c_path" value="${esc(CFG.path)}"></label>
+  <label>GitHub token<input id="c_tok" type="password" value="${esc(CFG.token)}" placeholder="github_pat_…"></label>
+  <label>Anthropic API key<input id="c_key" type="password" value="${esc(CFG.apiKey)}" placeholder="sk-ant-…"></label>
+  <label>Analyzer model<input id="c_mod" value="${esc(CFG.model)}"></label></div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="cs">Save &amp; reload</button>${isAdmin||CFG.apiKey?'<button class="btn ghost" id="cx">Disconnect this browser</button>':''}</div>
+  <p class="m">The token needs <b>Contents: Read and write</b> on this one repo. The API key powers the screenshot analyzer; set a spend limit on it in the Anthropic console.</p></div>`;
+}
+/* ---------- boot ---------- */
+(async()=>{
+  await loadData();
+  db=mkDb();sampleFn=CFG.apiKey?mkSample():null;
+  db.collection('matches').onSnapshot(s=>{matches=s.docs.map(d=>({...d.data(),id:d.id}));matches.forEach(m=>{m.tA=m.tA||[];m.tB=m.tB||[]});loaded=true;render()});
+  db.doc('config/aliases').onSnapshot(s=>{ALIAS=s.exists?(s.data().list||[]):[];render()});
+  db.doc('config/adjust').onSnapshot(s=>{ADJ=s.exists?Object.fromEntries(s.data().list||[]):{};render()});
+  db.doc('config/weights').onSnapshot(s=>{if(s.exists)W={...DEF,...s.data()};render()});
+  loaded=true;render();
+})();
+</script></body></html>
