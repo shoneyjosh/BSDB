@@ -1,4 +1,59 @@
 {
- "matches": {},
+ "matches": {
+  "mxe4t362klrh": {
+   "ts": 1796700029258,
+   "map": "Unknown",
+   "sa": 6,
+   "sb": 4,
+   "tA": [
+    {
+     "name": "Corpse",
+     "k": 3,
+     "d": null,
+     "a": 2,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh",
+     "k": 4,
+     "d": null,
+     "a": 0,
+     "p": 2,
+     "df": 2
+    }
+   ],
+   "by": "visitor"
+  },
+  "mxeytrgkmiog": {
+   "ts": 1796750449220,
+   "map": "Silkworm",
+   "sa": 4,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh",
+     "k": 10,
+     "d": null,
+     "a": 0,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Corpse",
+     "k": 20,
+     "d": null,
+     "a": 0,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "by": "visitor"
+  }
+ },
  "config": {}
 }
