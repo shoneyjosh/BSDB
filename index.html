@@ -364,7 +364,7 @@ async function delMatch(id){
 
 /* ---------- GitHub storage + analyzer ---------- */
 const CK='bsdb_cfg';
-const SUBMIT_URL='';/* paste your Cloudflare Worker URL here so visitors can submit matches (see README) */
+const SUBMIT_URL='https://square-surf-d269.joshshoenfelt.workers.dev';/* paste your Cloudflare Worker URL here so visitors can submit matches (see README) */
 const canAnalyze=()=>!!(isAdmin&&sampleFn);
 const DELETED=new Set();
 async function submitMatch(m){
