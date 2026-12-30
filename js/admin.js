@@ -2,6 +2,7 @@
 
 import { DEFAULT_WEIGHTS, STATS } from './config.js';
 import { matchesToCsv, playersToCsv, readImportFile } from './csv.js';
+import { addPhotoEvents, renderPhotoButtons } from './photos.js';
 import { getPlayers } from './stats.js';
 import {
   addAlias, getBackup, removeAlias, removePlayer, replaceDatabase, saveStatEdits, saveWeights, store,
@@ -17,7 +18,8 @@ const EDITABLE_STATS = [
 const WEIGHT_FIELDS = [
   ...STATS.map((stat) => ({ ...stat, step: 0.1 })),
   { key: 'win', label: 'Win', step: 0.5 },
-  { key: 'minGames', label: 'Min games for rating rank', step: 1 },
+  { key: 'award', label: 'Points per award', step: 0.5 },
+  { key: 'minGames', label: 'Min games for rating rank (overall)', step: 1 },
 ];
 
 let editingPlayer = ''; // whose stat editor is open
@@ -64,6 +66,10 @@ function renderWeights() {
     <section class="panel padded">
       <h3>Ranking weights (points per stat)</h3>
       <div class="field-grid">${fields.join('')}</div>
+      <label class="row">
+        <input type="checkbox" id="count-awards" ${store.weights.countAwards ? 'checked' : ''}>
+        Clutch and Team Player awards add to points and ratings
+      </label>
       <div class="row">
         <button class="button" id="save-weights">Save weights</button>
         <button class="button secondary" id="reset-weights">Reset defaults</button>
@@ -72,6 +78,7 @@ function renderWeights() {
       <p class="muted">
         These weights drive both sorts. Total points adds them up over every match. Rating takes the
         same scoring per round and compares it with the average player, so 1.00 is always average.
+        Changing them also recalculates past weekly winners.
       </p>
     </section>`;
 }
@@ -81,12 +88,14 @@ function addWeightEvents() {
 
   onClick('#save-weights', () => {
     const weights = inputs.map((input) => [input.dataset.weight, Number(input.value) || 0]);
-    saveWeights(Object.fromEntries(weights));
+    const countAwards = find('#count-awards').checked ? 1 : 0;
+    saveWeights({ ...Object.fromEntries(weights), countAwards });
     refresh('Weights saved. Rankings recalculated.');
   });
   // Only fills in the form. Nothing changes until "Save weights" is clicked.
   onClick('#reset-weights', () => {
     for (const input of inputs) input.value = DEFAULT_WEIGHTS[input.dataset.weight];
+    find('#count-awards').checked = Boolean(DEFAULT_WEIGHTS.countAwards);
   });
   onClick('#admin-add-match', () => showPage('match-form'));
 }
@@ -107,9 +116,9 @@ function renderPlayers(players) {
       <div class="scroll">
         <table>
           <thead>
-            <tr><th>Player</th><th>Games</th><th>Rename</th><th>Merge into</th><th>Stats</th><th>Remove</th></tr>
+            <tr><th>Player</th><th>Games</th><th>Photo</th><th>Rename</th><th>Merge into</th><th>Stats</th><th>Remove</th></tr>
           </thead>
-          <tbody>${rows || '<tr><td class="empty" colspan="6">No players yet.</td></tr>'}</tbody>
+          <tbody>${rows || '<tr><td class="empty" colspan="7">No players yet.</td></tr>'}</tbody>
         </table>
       </div>
       <p class="muted">Remove deletes the player from every match they appeared in. Click twice to confirm.</p>
@@ -128,6 +137,7 @@ function renderPlayerRow(player, players) {
     <tr>
       <td>${playerLink(player.name)}</td>
       <td>${player.games}</td>
+      <td>${renderPhotoButtons(player.name)}</td>
       <td>
         <input class="name-input" value="${name}" aria-label="New name for ${name}">
         <button class="button secondary" data-rename="${name}">Rename</button>
@@ -159,20 +169,21 @@ function renderStatEditor(player) {
 
   return `
     <tr>
-      <td colspan="6">
+      <td colspan="7">
         <div class="field-grid">${fields.join('')}</div>
         <div class="row">
           <button class="button" id="save-stats">Save stat changes</button>
           <button class="button secondary" id="reset-stats">Reset to match data</button>
         </div>
         <span class="muted">
-          New matches still add to these totals. Map and head-to-head records aren't affected.
+          New matches still add to these totals. These edits don't count on the weekly board. Map and head-to-head records aren't affected.
         </span>
       </td>
     </tr>`;
 }
 
 function addPlayerEvents() {
+  addPhotoEvents();
   onClick('[data-rename]', (button) => {
     const oldName = button.dataset.rename;
     const newName = button.previousElementSibling.value.trim();
@@ -286,7 +297,7 @@ function renderData(players) {
       </div>
       <p class="muted">
         Players CSV is the leaderboard. Matches CSV has one row per player per match and can be
-        imported again. The JSON backup also holds weights, aliases and stat edits.
+        imported again. The JSON backup also holds weights, aliases and stat edits. Photos aren't included.
       </p>
 
       <h3>Replace the database from a file</h3>

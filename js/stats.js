@@ -1,36 +1,25 @@
 // Turns the list of matches into ranked players.
 //
 // Points: kills, plants, defuses and wins times their weights, added up over every match.
+// Awards count too, if that's switched on for the site.
 // Rating: the same scoring per round, compared with the average player. 1.00 is average,
 //         so playing more doesn't raise it.
 
-import { STATS } from './config.js';
+import { AWARDS, STATS } from './config.js';
 import { nameKey, resolveName, store, TEAMS } from './store.js';
 
 const TYPICAL_ROUNDS = 9; // used until a match with a score has been entered
 
-// ---------- Sort order ----------
-
-let sortOrder = 'rating'; // or 'points'
-try {
-  if (localStorage.getItem('bsdb_sort') === 'points') sortOrder = 'points';
-} catch { /* storage is blocked, so use the default */ }
-
-export const getSortOrder = () => sortOrder;
-
-export function setSortOrder(order) {
-  sortOrder = order;
-  try {
-    localStorage.setItem('bsdb_sort', order);
-  } catch { /* storage is blocked, so the choice lasts until the page closes */ }
-}
-
-
 // ---------- Players ----------
 
-export function getPlayers({ includeEdits = true } = {}) {
-  const averageRounds = getAverageRounds();
-  const players = addUpMatches(averageRounds);
+// Returns every player in the given matches, best rating first.
+export function getPlayers({
+  matches = store.matches,
+  includeEdits = true,
+  minGames = store.weights.minGames,
+} = {}) {
+  const averageRounds = getAverageRounds(matches);
+  const players = addUpMatches(matches, averageRounds);
 
   for (const player of players) {
     const edits = store.statEdits[nameKey(player.name)];
@@ -39,18 +28,18 @@ export function getPlayers({ includeEdits = true } = {}) {
   }
 
   addPointsAndRatings(players, averageRounds);
-  return rankPlayers(players);
+  return rankPlayers(players, minGames);
 }
 
-function getAverageRounds() {
-  const lengths = store.matches.map((match) => match.scoreA + match.scoreB).filter((rounds) => rounds > 0);
+function getAverageRounds(matches) {
+  const lengths = matches.map((match) => match.scoreA + match.scoreB).filter((rounds) => rounds > 0);
   if (!lengths.length) return TYPICAL_ROUNDS;
   return lengths.reduce((total, rounds) => total + rounds, 0) / lengths.length;
 }
 
-function addUpMatches(averageRounds) {
+function addUpMatches(matches, averageRounds) {
   const players = new Map();
-  const oldestFirst = [...store.matches].sort((a, b) => a.date - b.date);
+  const oldestFirst = [...matches].sort((a, b) => a.date - b.date);
 
   for (const match of oldestFirst) {
     const rounds = match.scoreA + match.scoreB || averageRounds;
@@ -87,6 +76,8 @@ function newPlayer(name) {
     kills: 0,
     plants: 0,
     defuses: 0,
+    clutch: 0, // awards won
+    teamPlayer: 0,
     results: [], // oldest first
     maps: new Map(), // map name -> { name, games, wins }
     opponents: new Map(), // nameKey -> { name, games, wins }
@@ -101,7 +92,7 @@ function addMatch(player, { entry, match, opponents, result, rounds }) {
   player.results.push(result);
   if (won) player.wins += 1;
   if (result === 'L') player.losses += 1;
-  for (const { key } of STATS) player[key] += entry[key];
+  for (const { key } of [...STATS, ...AWARDS]) player[key] += entry[key];
 
   addToRecord(player.maps, match.map, match.map, won);
   for (const opponent of opponents) {
@@ -132,7 +123,10 @@ function applyEdits(player, edits, averageRounds) {
 
 function addPointsAndRatings(players, averageRounds) {
   const { weights } = store;
-  const statPoints = (player) => STATS.reduce((total, { key }) => total + player[key] * weights[key], 0);
+  const awardWeight = weights.countAwards ? weights.award : 0;
+  const statPoints = (player) =>
+    STATS.reduce((total, { key }) => total + player[key] * weights[key], 0) +
+    AWARDS.reduce((total, { key }) => total + player[key] * awardWeight, 0);
 
   // Wins are spread over an average-length match, so a quick 6-0 isn't worth
   // more per round than a close 6-5.
@@ -153,6 +147,8 @@ function addPointsAndRatings(players, averageRounds) {
     player.points = points + player.wins * weights.win;
     player.rating = average > 0 ? pointsPerRound({ ...player, points }) / average : NaN;
     player.killsPerRound = player.kills / player.rounds;
+    player.plantsPerRound = player.plants / player.rounds;
+    player.defusesPerRound = player.defuses / player.rounds;
     player.streak = getStreak(player.results);
   }
 }
@@ -163,8 +159,8 @@ function getStreak(results) {
   return { type, length: results.length - streakStart };
 }
 
-function rankPlayers(players) {
-  const hasRating = (player) => Number.isFinite(player.rating) && player.games >= store.weights.minGames;
+function rankPlayers(players, minGames) {
+  const hasRating = (player) => Number.isFinite(player.rating) && player.games >= minGames;
   const byPoints = (a, b) => b.points - a.points || b.rating - a.rating || 0;
   const byRating = (a, b) => hasRating(b) - hasRating(a) || b.rating - a.rating || b.points - a.points;
 
@@ -174,7 +170,7 @@ function rankPlayers(players) {
   pointsOrder.forEach((player, index) => { player.pointsRank = index + 1; });
   ratingOrder.forEach((player, index) => { player.ratingRank = hasRating(player) ? index + 1 : null; });
 
-  return sortOrder === 'points' ? pointsOrder : ratingOrder;
+  return ratingOrder;
 }
 
 

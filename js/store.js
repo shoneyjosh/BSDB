@@ -1,6 +1,6 @@
 // Holds all the data, and saves changes through the Cloudflare Worker.
 
-import { DATA_FILE, DEFAULT_WEIGHTS, WORKER_URL } from './config.js';
+import { AWARDS, DATA_FILE, DEFAULT_WEIGHTS, PHOTOS_FILE, WORKER_URL } from './config.js';
 import { showToast } from './ui.js';
 
 export const TEAMS = ['teamA', 'teamB'];
@@ -10,6 +10,7 @@ export const store = {
   weights: { ...DEFAULT_WEIGHTS },
   aliases: [], // { from, to }: the name "from" counts as the player "to"
   statEdits: {}, // amounts added to a player's totals on the Admin page, by nameKey()
+  photos: {}, // base64 JPEGs, by nameKey()
 };
 
 
@@ -24,6 +25,10 @@ const SHORT_NAMES = {
   wins: 'w',
   losses: 'l',
   win: 'win',
+  clutch: 'cl',
+  teamPlayer: 'tp',
+  award: 'aw',
+  countAwards: 'ca',
   minGames: 'min',
 };
 
@@ -38,7 +43,7 @@ function toLongNames(object) {
 }
 
 function unpackPlayer(saved) {
-  return { name: String(saved.name || ''), kills: 0, plants: 0, defuses: 0, ...toLongNames(saved) };
+  return { name: String(saved.name || ''), kills: 0, plants: 0, defuses: 0, clutch: 0, teamPlayer: 0, ...toLongNames(saved) };
 }
 
 export function unpackMatch(id, saved) {
@@ -53,8 +58,16 @@ export function unpackMatch(id, saved) {
   };
 }
 
+function packPlayer(player) {
+  const packed = { name: player.name, ...toShortNames(player) };
+  // Most players have no award, so leave those out to keep the file small.
+  for (const { key } of AWARDS) {
+    if (!player[key]) delete packed[SHORT_NAMES[key]];
+  }
+  return packed;
+}
+
 function packMatch(match) {
-  const packPlayer = (player) => ({ name: player.name, ...toShortNames(player) });
   return {
     ts: match.date,
     map: match.map,
@@ -103,7 +116,21 @@ export async function loadData() {
   const data = await response.json();
   store.matches = Object.entries(data.matches || {}).map(([id, match]) => unpackMatch(id, match));
   unpackSettings(data.config || {});
+  await loadPhotos();
 }
+
+// The site works without photos, so problems here are ignored.
+async function loadPhotos() {
+  try {
+    const response = await fetch(`${PHOTOS_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) return; // no photos yet
+    const photos = Object.entries(await response.json());
+    store.photos = Object.fromEntries(photos.filter(([, photo]) => /^[A-Za-z0-9+/=]+$/.test(photo)));
+  } catch { /* show initials instead */ }
+}
+
+// Must match VERSION in worker.js. Older Workers don't know about awards and photos.
+const WORKER_VERSION = 2;
 
 async function sendToWorker(body) {
   const response = await fetch(WORKER_URL, {
@@ -112,6 +139,9 @@ async function sendToWorker(body) {
     body: JSON.stringify(body),
   });
   const result = await response.json().catch(() => ({}));
+  if (result.version !== WORKER_VERSION) {
+    throw new Error('the Cloudflare Worker is out of date. Paste in the new worker.js and deploy it');
+  }
   if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
 }
 
@@ -212,6 +242,45 @@ export function saveStatEdits(playerName, edits) {
 }
 
 
+// ---------- Photos ----------
+
+// Looks under the player's own name first, then any names that were merged into it.
+function getPhotoKeys(playerName) {
+  const key = nameKey(playerName);
+  const otherNames = Object.keys(store.photos).filter((name) => name !== key && nameKey(resolveName(name)) === key);
+  return [key, ...otherNames].filter((name) => name in store.photos);
+}
+
+export function getPhoto(playerName) {
+  return store.photos[getPhotoKeys(playerName)[0]];
+}
+
+export async function savePhoto(playerName, photo) {
+  await updatePhotos({ [nameKey(playerName)]: photo });
+}
+
+export async function removePhoto(playerName) {
+  const keys = getPhotoKeys(playerName);
+  if (keys.length) await updatePhotos(Object.fromEntries(keys.map((key) => [key, null])));
+}
+
+// A photo of null means "remove it".
+async function updatePhotos(changes) {
+  showToast('Saving photo…');
+  try {
+    await sendToWorker({ action: 'photos', photos: changes });
+  } catch (error) {
+    showToast(`Photo not saved: ${error.message}`, 'error');
+    return;
+  }
+  for (const [key, photo] of Object.entries(changes)) {
+    if (photo) store.photos[key] = photo;
+    else delete store.photos[key];
+  }
+  showToast('Saved ✓', 'success');
+}
+
+
 // ---------- Player names ----------
 
 // Names match regardless of capital letters or spaces around them.
@@ -262,9 +331,10 @@ export function removeAlias(from) {
   saveSetting('aliases');
 }
 
-// Takes a player out of every match, along with their aliases and stat edits.
+// Takes a player out of every match, along with their photo, aliases and stat edits.
 export function removePlayer(name) {
   const key = nameKey(name);
+  removePhoto(name);
   const isSomeoneElse = (player) => nameKey(resolveName(player.name)) !== key;
 
   for (const match of [...store.matches]) {

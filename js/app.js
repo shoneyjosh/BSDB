@@ -1,8 +1,9 @@
 // Starts the site and draws the current page.
 
 import { adminPage } from './admin.js';
+import { leaderboardPage } from './leaderboard.js';
 import { matchFormPage } from './match-form.js';
-import { leaderboardPage, mapsPage, matchesPage, playerPage } from './pages.js';
+import { mapsPage, matchesPage, playerPage } from './pages.js';
 import { loadData } from './store.js';
 import { escapeHtml, find, onClick, refresh, setRenderer, showPage, ui } from './ui.js';
 

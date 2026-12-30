@@ -82,8 +82,8 @@ select:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 30px;
-  /* Lines the content up with the 1200px page on wide screens. */
-  padding: 0 max(16px, calc((100% - 1200px) / 2));
+  /* Lines the content up with the 1320px page on wide screens. */
+  padding: 0 max(16px, calc((100% - 1320px) / 2));
   background: var(--header);
   border-bottom: 2px solid var(--blue);
 }
@@ -146,7 +146,7 @@ select:focus {
 
 .page-header,
 main {
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 30px 16px 80px;
 }
@@ -388,6 +388,8 @@ td.empty {
 
 .standings th:nth-child(2) { text-align: left; }
 
+.standings td:nth-child(2) { text-align: left; }
+
 .standings .unranked { opacity: .55; }
 .standings .sorted { font-size: 17px; font-weight: 800; }
 
@@ -425,6 +427,14 @@ td.empty {
   border-radius: 3px;
   font-size: 15px;
   font-weight: 800;
+  object-fit: cover;
+}
+
+.avatar.large {
+  width: 96px;
+  height: 96px;
+  margin-right: 6px;
+  font-size: 32px;
 }
 
 .sort-header {
@@ -439,18 +449,23 @@ td.empty {
   cursor: pointer;
 }
 
+.sort-header i {
+  margin-left: 3px;
+  font-style: normal;
+}
+
 .sort-header:hover {
   color: var(--text);
 }
 
-.sort-switch {
+.switch {
   display: inline-flex;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 3px;
 }
 
-.sort-switch button {
+.switch button {
   padding: 10px 16px;
   background: none;
   border: 0;
@@ -459,17 +474,17 @@ td.empty {
   cursor: pointer;
 }
 
-.sort-switch button:hover {
+.switch button:hover {
   color: var(--text);
 }
 
-.sort-switch button[aria-pressed="true"] {
+.switch button[aria-pressed="true"] {
   background: var(--orange);
   color: var(--text);
 }
 
 .sort-header:focus-visible,
-.sort-switch button:focus-visible {
+.switch button:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: -2px;
 }
@@ -589,7 +604,7 @@ td .number-input { width: 58px; text-align: right; }
   .tiles { grid-template-columns: repeat(5, 1fr); }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1250px) {
   .with-sidebar { grid-template-columns: 1fr; }
 }
 

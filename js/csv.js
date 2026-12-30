@@ -2,6 +2,7 @@
 
 import { getPlayers } from './stats.js';
 import { nameKey, store, unpackMatch } from './store.js';
+import { getPastWinners, getWeeklyWins } from './weeks.js';
 
 const MAX_MATCHES = 2000; // the Worker has the same limit
 const VALID_ID = /^[A-Za-z0-9_-]{1,40}$/;
@@ -20,15 +21,21 @@ function toCsv(rows) {
 
 export function matchesToCsv() {
   const rows = [
-    ['match_id', 'date', 'map', 'score_a', 'score_b', 'team', 'player', 'kills', 'plants', 'defuses'],
+    [
+      'match_id', 'date', 'map', 'score_a', 'score_b', 'team', 'player',
+      'kills', 'plants', 'defuses', 'clutch', 'team_player',
+    ],
   ];
   const oldestFirst = [...store.matches].sort((a, b) => a.date - b.date);
 
   for (const match of oldestFirst) {
     const date = new Date(match.date).toISOString();
     for (const team of ['A', 'B']) {
-      for (const { name, kills, plants, defuses } of match[`team${team}`]) {
-        rows.push([match.id, date, match.map, match.scoreA, match.scoreB, team, name, kills, plants, defuses]);
+      for (const player of match[`team${team}`]) {
+        rows.push([
+          match.id, date, match.map, match.scoreA, match.scoreB, team, player.name,
+          player.kills, player.plants, player.defuses, player.clutch, player.teamPlayer,
+        ]);
       }
     }
   }
@@ -39,10 +46,14 @@ export function playersToCsv() {
   const rows = [
     [
       'rating_rank', 'points_rank', 'player', 'rating', 'points', 'games', 'wins', 'losses',
-      'win_pct', 'kills', 'kills_per_round', 'plants', 'defuses', 'streak',
+      'win_pct', 'kills', 'kills_per_round', 'plants', 'plants_per_round',
+      'defuses', 'defuses_per_round', 'streak', 'clutch_awards', 'team_player_awards',
+      'weekly_rating_wins', 'weekly_points_wins',
     ],
   ];
+  const pastWinners = getPastWinners();
   for (const player of getPlayers()) {
+    const weeklyWins = getWeeklyWins(player.name, pastWinners);
     rows.push([
       player.ratingRank,
       player.pointsRank,
@@ -56,8 +67,14 @@ export function playersToCsv() {
       player.kills,
       player.killsPerRound.toFixed(2),
       player.plants,
+      player.plantsPerRound.toFixed(2),
       player.defuses,
+      player.defusesPerRound.toFixed(2),
       `${player.streak.length}${player.streak.type}`,
+      player.clutch,
+      player.teamPlayer,
+      weeklyWins.filter(({ stat }) => stat === 'rating').length,
+      weeklyWins.filter(({ stat }) => stat === 'points').length,
     ]);
   }
   return toCsv(rows);
@@ -122,6 +139,8 @@ function readMatchesCsv(text) {
     kills: findColumn('kills', 'k'),
     plants: findColumn('plants', 'p'),
     defuses: findColumn('defuses', 'df'),
+    clutch: findColumn('clutch'),
+    teamPlayer: findColumn('teamplayer'),
   };
   if (columns.name === -1 || columns.team === -1) {
     throw new Error('The CSV needs "team" and "player" columns. Use a file from "Download matches CSV".');
@@ -152,6 +171,8 @@ function readMatchesCsv(text) {
       kills: cell('kills'),
       plants: cell('plants'),
       defuses: cell('defuses'),
+      clutch: cell('clutch'),
+      teamPlayer: cell('teamPlayer'),
     });
   }
   return { matches: [...matches.values()], settings: null };
@@ -204,6 +225,8 @@ function tidyMatch(match) {
         kills: toCount(player.kills),
         plants: toCount(player.plants),
         defuses: toCount(player.defuses),
+        clutch: Math.min(1, toCount(player.clutch)),
+        teamPlayer: Math.min(1, toCount(player.teamPlayer)),
       }))
       .filter((player) => player.name);
 

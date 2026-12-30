@@ -1,21 +1,27 @@
 // The form for adding a match or editing an existing one.
 
-import { STATS } from './config.js';
+import { AWARDS, STATS } from './config.js';
 import { findSimilarPlayer, getPlayers } from './stats.js';
 import { addAlias, resolveName, saveMatch, store, TEAMS } from './store.js';
 import { escapeHtml, find, onClick, refresh, showPage } from './ui.js';
 
 const PLAYERS_PER_TEAM = 4;
 
-const newPlayer = () => ({ name: '', kills: 0, plants: 0, defuses: 0 });
+const newPlayer = () => ({ name: '', kills: 0, plants: 0, defuses: 0, clutch: 0, teamPlayer: 0 });
 const newTeam = () => Array.from({ length: PLAYERS_PER_TEAM }, newPlayer);
-const newMatch = () => ({ map: '', scoreA: 0, scoreB: 0, teamA: newTeam(), teamB: newTeam() });
+const newMatch = () => ({ dateText: '', map: '', scoreA: 0, scoreB: 0, teamA: newTeam(), teamB: newTeam() });
 
 // What's in the form right now. It has an id only when editing a saved match.
 let draft = newMatch();
 
 export function startEditing(match) {
-  draft = structuredClone(match);
+  draft = { ...structuredClone(match), dateText: toDateText(match.date) };
+}
+
+// The format a date field uses: 2026-12-30T17:55, in the visitor's own time zone.
+function toDateText(time) {
+  const date = new Date(time);
+  return new Date(time - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
 
 export const matchFormPage = {
@@ -35,6 +41,10 @@ export const matchFormPage = {
           <label>Team B rounds
             <input id="score-b" class="number-input" type="number" min="0" value="${draft.scoreB}">
           </label>
+          <label>Date and time
+            <input id="date" type="datetime-local" value="${draft.dateText}" max="${toDateText(Date.now())}">
+          </label>
+          <span class="muted">${draft.id ? '' : 'Leave the date empty to use the current time.'}</span>
           <datalist id="map-names">
             ${[...mapNames].map((name) => `<option value="${escapeHtml(name)}">`).join('')}
           </datalist>
@@ -47,6 +57,8 @@ export const matchFormPage = {
           ${renderTeam('teamB', 'Team B')}
         </div>
 
+        ${renderAwards()}
+
         <div class="row" style="margin-top: 14px">
           <button class="button" id="save-match">${draft.id ? 'Save changes' : 'Confirm &amp; save match'}</button>
           <button class="button secondary" id="cancel-match">Cancel</button>
@@ -56,9 +68,11 @@ export const matchFormPage = {
 
   addEvents() {
     find('#map').addEventListener('input', (event) => { draft.map = event.target.value; });
+    find('#date').addEventListener('input', (event) => { draft.dateText = event.target.value; });
     find('#score-a').addEventListener('input', (event) => { draft.scoreA = Number(event.target.value) || 0; });
     find('#score-b').addEventListener('input', (event) => { draft.scoreB = Number(event.target.value) || 0; });
     addTeamEvents();
+    addAwardEvents();
     addSuggestionEvents();
     onClick('#save-match', submit);
     onClick('#cancel-match', close);
@@ -79,11 +93,11 @@ function submit() {
   const filledIn = (team) =>
     team
       .filter((player) => player.name.trim())
-      .map(({ name, kills, plants, defuses }) => ({ name: resolveName(name), kills, plants, defuses }));
+      .map(({ isConfirmedNew, ...player }) => ({ ...player, name: resolveName(player.name) }));
 
   const match = {
     id: draft.id || newId(),
-    date: draft.date || Date.now(),
+    date: readDate(),
     map: draft.map.trim() || 'Unknown',
     scoreA: draft.scoreA,
     scoreB: draft.scoreB,
@@ -91,9 +105,17 @@ function submit() {
     teamB: filledIn(draft.teamB),
   };
   if (!match.teamA.length && !match.teamB.length) return refresh('Add at least one player name.');
+  if (match.date > Date.now() + 60_000) return refresh('That match date is in the future.');
 
   saveMatch(match);
   close(draft.id ? 'Match updated.' : 'Match added. Everyone will see it within about a minute.');
+}
+
+// A blank date means now, or no change when editing.
+function readDate() {
+  const isUnchanged = draft.date && draft.dateText === toDateText(draft.date);
+  if (!draft.dateText || isUnchanged) return draft.date || Date.now();
+  return new Date(draft.dateText).getTime();
 }
 
 function newId() {
@@ -139,6 +161,7 @@ function addTeamEvents() {
       if (field === 'name') {
         player.name = input.value;
         player.isConfirmedNew = false;
+        updateAwardChoices();
       } else {
         player[field] = Number(input.value) || 0;
       }
@@ -158,6 +181,46 @@ function addTeamEvents() {
     draft[button.dataset.addRow].push(newPlayer());
     refresh();
   });
+}
+
+
+// ---------- Awards ----------
+
+function renderAwards() {
+  const choices = AWARDS.map(({ key, label, icon }) => `
+    <label>${icon} ${label}
+      <select data-award="${key}">${renderAwardChoices(key)}</select>
+    </label>`);
+  return `<h3 style="margin-top: 24px">Awards (optional)</h3><div class="field-grid">${choices.join('')}</div>`;
+}
+
+function renderAwardChoices(award) {
+  const choices = TEAMS.flatMap((team) =>
+    draft[team].map((player, index) => {
+      if (!player.name.trim()) return '';
+      const selected = player[award] ? 'selected' : '';
+      return `<option value="${team} ${index}" ${selected}>${escapeHtml(player.name)}</option>`;
+    }),
+  );
+  return `<option value="">Nobody</option>${choices.join('')}`;
+}
+
+// Keeps the lists up to date while names are being typed.
+function updateAwardChoices() {
+  for (const select of document.querySelectorAll('[data-award]')) {
+    select.innerHTML = renderAwardChoices(select.dataset.award);
+  }
+}
+
+function addAwardEvents() {
+  for (const select of document.querySelectorAll('[data-award]')) {
+    select.addEventListener('change', () => {
+      const { award } = select.dataset;
+      for (const player of [...draft.teamA, ...draft.teamB]) player[award] = 0;
+      const [team, index] = select.value.split(' ');
+      if (team) draft[team][index][award] = 1;
+    });
+  }
 }
 
 
