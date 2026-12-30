@@ -1,0 +1,3632 @@
+{
+ "matches": {
+  "my7mnbylf2t": {
+   "ts": 1798483512909,
+   "map": "Lithium",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Jimmy",
+     "k": 5,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Dom",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Meech",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7mpviyfvc": {
+   "ts": 1798483631578,
+   "map": "Rooftops",
+   "sa": 6,
+   "sb": 1,
+   "tA": [
+    {
+     "name": "Chuck",
+     "k": 4,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Josh L",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Dom",
+     "k": 3,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Meech",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7msseqe6j": {
+   "ts": 1798483767507,
+   "map": "Nautical",
+   "sa": 6,
+   "sb": 5,
+   "tA": [
+    {
+     "name": "Austin",
+     "k": 15,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 7,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Joey",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 12,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 15,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 9,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Meech",
+     "k": 2,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Dom",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    }
+   ]
+  },
+  "my7mwt67zf9": {
+   "ts": 1798483955119,
+   "map": "Lotus",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Austin",
+     "k": 14,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 3,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Dom",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Meech",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7n0e23wnt": {
+   "ts": 1798484122155,
+   "map": "REACTOR U92",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Dom",
+     "k": 9,
+     "p": 4,
+     "df": 1
+    },
+    {
+     "name": "Meech",
+     "k": 15,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 8,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7n2zedf0e": {
+   "ts": 1798484243125,
+   "map": "Canyon",
+   "sa": 6,
+   "sb": 5,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 15,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Dom",
+     "k": 13,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Meech",
+     "k": 11,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 8,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7n4u79i41": {
+   "ts": 1798484329701,
+   "map": "Silkworm",
+   "sa": 6,
+   "sb": 1,
+   "tA": [
+    {
+     "name": "Joey",
+     "k": 6,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 4,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Dom",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Meech",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "BK",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7n6w7svfl": {
+   "ts": 1798484425624,
+   "map": "Backstab",
+   "sa": 2,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Dom",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Meech",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 7,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7rz416ld3": {
+   "ts": 1798492460587,
+   "map": "Lotus",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Drew",
+     "k": 6,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 8,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Alex",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Ryan",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7s3ftavh4": {
+   "ts": 1798492662478,
+   "map": "Lithium",
+   "sa": 4,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 12,
+     "p": 1,
+     "df": 2
+    },
+    {
+     "name": "BK",
+     "k": 7,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 4,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 13,
+     "p": 3,
+     "df": 1
+    },
+    {
+     "name": "Ryan",
+     "k": 9,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7s54oa3wx": {
+   "ts": 1798492741354,
+   "map": "Transit 213",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Chuck",
+     "k": 11,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Alex",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 10,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Ryan",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7s71pgr5f": {
+   "ts": 1798492830820,
+   "map": "Coal",
+   "sa": 3,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "BK",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Alex",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 10,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Ryan",
+     "k": 12,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 3,
+     "p": 0,
+     "df": 1
+    }
+   ]
+  },
+  "my7s9kwj8rh": {
+   "ts": 1798492949011,
+   "map": "Rooftops",
+   "sa": 2,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Drew",
+     "k": 13,
+     "p": 4,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh S",
+     "k": 9,
+     "p": 2,
+     "df": 2
+    },
+    {
+     "name": "Austin",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sb7ogexc": {
+   "ts": 1798493025184,
+   "map": "Backstab",
+   "sa": 6,
+   "sb": 1,
+   "tA": [
+    {
+     "name": "Drew",
+     "k": 14,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Austin",
+     "k": 1,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sd8s4n7s": {
+   "ts": 1798493119924,
+   "map": "Silkworm",
+   "sa": 3,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Drew",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh S",
+     "k": 12,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 7,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sf88x517": {
+   "ts": 1798493212545,
+   "map": "Lotus",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Alex",
+     "k": 8,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 11,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Matt",
+     "k": 6,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sh0d44ji": {
+   "ts": 1798493295640,
+   "map": "Cachette",
+   "sa": 6,
+   "sb": 5,
+   "tA": [
+    {
+     "name": "Chuck",
+     "k": 7,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh S",
+     "k": 13,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7siqatqai": {
+   "ts": 1798493375909,
+   "map": "Lithium",
+   "sa": 2,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7skmgz60n": {
+   "ts": 1798493464259,
+   "map": "Munition",
+   "sa": 4,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh S",
+     "k": 14,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 4,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sn2pws07": {
+   "ts": 1798493578628,
+   "map": "Nautical",
+   "sa": 6,
+   "sb": 2,
+   "tA": [
+    {
+     "name": "Alex",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh S",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sovsecum": {
+   "ts": 1798493662958,
+   "map": "Sentry",
+   "sa": 5,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 11,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Alex",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Mystery Man",
+     "k": 0,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 4,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sr7edbly": {
+   "ts": 1798493771317,
+   "map": "Lithium",
+   "sa": 6,
+   "sb": 1,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 14,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Dom",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sti64zt7": {
+   "ts": 1798493878588,
+   "map": "Cachette",
+   "sa": 5,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Austin",
+     "k": 15,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 16,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Joey",
+     "k": 7,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Dom",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7sv3c0qpz": {
+   "ts": 1798493952672,
+   "map": "Rooftops",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Jimmy",
+     "k": 8,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 10,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    }
+   ],
+   "tB": [
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7swrwd4hl": {
+   "ts": 1798494031165,
+   "map": "Canyon",
+   "sa": 5,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Austin",
+     "k": 10,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Joey",
+     "k": 11,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 15,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7syy55p0y": {
+   "ts": 1798494132569,
+   "map": "Nautical",
+   "sa": 6,
+   "sb": 1,
+   "tA": [
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Joey",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Matt",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7t0han66n": {
+   "ts": 1798494204047,
+   "map": "Munition",
+   "sa": 6,
+   "sb": 1,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 4,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 6,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "BK",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 1,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7t1q82a3c": {
+   "ts": 1798494262274,
+   "map": "Backstab",
+   "sa": 6,
+   "sb": 2,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "BK",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7t4fnu7yn": {
+   "ts": 1798494388554,
+   "map": "Ministry",
+   "sa": 6,
+   "sb": 0,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 0,
+     "df": 2
+    },
+    {
+     "name": "BK",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 1,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7t5m8cxr9": {
+   "ts": 1798494443724,
+   "map": "Overflow",
+   "sa": 6,
+   "sb": 0,
+   "tA": [
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 0,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7t6zagv5t": {
+   "ts": 1798494507304,
+   "map": "Mumbai",
+   "sa": 5,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 12,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Alex",
+     "k": 9,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 13,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7t992bw5a": {
+   "ts": 1798494613283,
+   "map": "Mystery Map",
+   "sa": 4,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "BK",
+     "k": 8,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 9,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Josh L",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 14,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Alex",
+     "k": 7,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Matt",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    }
+   ]
+  },
+  "my7tblpoirr": {
+   "ts": 1798494722988,
+   "map": "Overflow",
+   "sa": 6,
+   "sb": 0,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 11,
+     "p": 0,
+     "df": 2
+    },
+    {
+     "name": "Jimmy",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Louis",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Alex",
+     "k": 1,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7tgqagaa1": {
+   "ts": 1798494962200,
+   "map": "Sentry",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Joey",
+     "k": 6,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Chuck",
+     "k": 14,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7tjoj3mzf": {
+   "ts": 1798495099887,
+   "map": "Lithium",
+   "sa": 1,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Joey",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 8,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Alex",
+     "k": 7,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 12,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7tlyqxvtl": {
+   "ts": 1798495206441,
+   "map": "Nautical",
+   "sa": 6,
+   "sb": 4,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Joey",
+     "k": 6,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 13,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 1,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh S",
+     "k": 12,
+     "p": 0,
+     "df": 2
+    },
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7tns2pdkp": {
+   "ts": 1798495291105,
+   "map": "Lotus",
+   "sa": 6,
+   "sb": 4,
+   "tA": [
+    {
+     "name": "Joey",
+     "k": 12,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Josh S",
+     "k": 14,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 13,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    }
+   ]
+  },
+  "my7ts5kzgrw": {
+   "ts": 1798495495235,
+   "map": "REACTOR U92",
+   "sa": 0,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 3,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Alex",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7tu1hiwew": {
+   "ts": 1798495583238,
+   "map": "Cachette",
+   "sa": 1,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Alex",
+     "k": 9,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 3,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Josh S",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "RJ",
+     "k": 1,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7tvrgpc8o": {
+   "ts": 1798495663561,
+   "map": "Munition",
+   "sa": 2,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 12,
+     "p": 3,
+     "df": 1
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 7,
+     "p": 4,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 9,
+     "p": 0,
+     "df": 2
+    },
+    {
+     "name": "RJ",
+     "k": 7,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7txrex3u8": {
+   "ts": 1798495756809,
+   "map": "Coal",
+   "sa": 4,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Louis",
+     "k": 6,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 13,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Joey",
+     "k": 3,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Josh S",
+     "k": 11,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "BK",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7tziez55g": {
+   "ts": 1798495838459,
+   "map": "Canyon",
+   "sa": 3,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Drew",
+     "k": 16,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Jimmy",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh S",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 5,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Joey",
+     "k": 2,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7u11x73b7": {
+   "ts": 1798495910395,
+   "map": "Ministry",
+   "sa": 6,
+   "sb": 4,
+   "tA": [
+    {
+     "name": "Joey",
+     "k": 8,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 13,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 6,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 2,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7u3uey99e": {
+   "ts": 1798496040634,
+   "map": "Nautical",
+   "sa": 1,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Drew",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Louis",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 6,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 1,
+     "p": 0,
+     "df": 1
+    }
+   ]
+  },
+  "my7u721iww0": {
+   "ts": 1798496190486,
+   "map": "Lithium",
+   "sa": 5,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Drew",
+     "k": 11,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Alex",
+     "k": 5,
+     "p": 2,
+     "df": 2
+    },
+    {
+     "name": "Louis",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7u8hoxiys": {
+   "ts": 1798496257425,
+   "map": "Cachette",
+   "sa": 3,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Austin",
+     "k": 6,
+     "p": 1,
+     "df": 2
+    },
+    {
+     "name": "Drew",
+     "k": 12,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 4,
+     "p": 0,
+     "df": 1
+    }
+   ]
+  },
+  "my7ub45w4bn": {
+   "ts": 1798496379860,
+   "map": "Lotus",
+   "sa": 6,
+   "sb": 4,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 14,
+     "p": 0,
+     "df": 3
+    },
+    {
+     "name": "Louis",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 7,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 11,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Matt M",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7ucmt6wi9": {
+   "ts": 1798496450682,
+   "map": "Nautical",
+   "sa": 6,
+   "sb": 2,
+   "tA": [
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Josh L",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "BK",
+     "k": 6,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Matt M",
+     "k": 6,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 3,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7uehxmnu4": {
+   "ts": 1798496537674,
+   "map": "Canyon",
+   "sa": 5,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 10,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Austin",
+     "k": 10,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 14,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt M",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 1,
+     "p": 1,
+     "df": 0
+    }
+   ]
+  },
+  "my7ug2ny56b": {
+   "ts": 1798496611198,
+   "map": "Cachette",
+   "sa": 6,
+   "sb": 2,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 9,
+     "p": 2,
+     "df": 1
+    },
+    {
+     "name": "Louis",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 9,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Matt M",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 0,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7uheb3vhf": {
+   "ts": 1798496672943,
+   "map": "Sentry",
+   "sa": 6,
+   "sb": 5,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 6,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 10,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 7,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Joey",
+     "k": 8,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 12,
+     "p": 3,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 13,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt M",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7ujfn0qwj": {
+   "ts": 1798496767980,
+   "map": "Munition",
+   "sa": 4,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 13,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 4,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 1,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Austin",
+     "k": 6,
+     "p": 4,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 8,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "BK",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 13,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my7ukqsdumb": {
+   "ts": 1798496829085,
+   "map": "Cachette",
+   "sa": 3,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 8,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 3,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 6,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 7,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Chuck",
+     "k": 11,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 3,
+     "p": 0,
+     "df": 1
+    }
+   ]
+  },
+  "my7ulz9ztg7": {
+   "ts": 1798496886743,
+   "map": "Nautical",
+   "sa": 6,
+   "sb": 4,
+   "tA": [
+    {
+     "name": "Alex",
+     "k": 7,
+     "p": 1,
+     "df": 3
+    },
+    {
+     "name": "Austin",
+     "k": 9,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 7,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Jimmy",
+     "k": 6,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Chuck",
+     "k": 10,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 4,
+     "p": 1,
+     "df": 0
+    }
+   ]
+  },
+  "my7unbu5ikf": {
+   "ts": 1798496949677,
+   "map": "Lithium",
+   "sa": 6,
+   "sb": 3,
+   "tA": [
+    {
+     "name": "Josh L",
+     "k": 10,
+     "p": 1,
+     "df": 2
+    },
+    {
+     "name": "Austin",
+     "k": 8,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Chuck",
+     "k": 9,
+     "p": 1,
+     "df": 1
+    },
+    {
+     "name": "Drew",
+     "k": 5,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "BK",
+     "k": 2,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  },
+  "my8c5v7hifr": {
+   "ts": 1798526368061,
+   "map": "Mumbai",
+   "sa": 4,
+   "sb": 6,
+   "tA": [
+    {
+     "name": "Chuck",
+     "k": 8,
+     "p": 2,
+     "df": 0
+    },
+    {
+     "name": "Louis",
+     "k": 11,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Josh L",
+     "k": 4,
+     "p": 0,
+     "df": 1
+    },
+    {
+     "name": "Jimmy",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ],
+   "tB": [
+    {
+     "name": "Drew",
+     "k": 11,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Matt",
+     "k": 7,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Alex",
+     "k": 5,
+     "p": 1,
+     "df": 0
+    },
+    {
+     "name": "Austin",
+     "k": 6,
+     "p": 0,
+     "df": 0
+    },
+    {
+     "name": "Joey",
+     "k": 5,
+     "p": 0,
+     "df": 0
+    }
+   ]
+  }
+ },
+ "config": {
+  "weights": {
+   "k": 1,
+   "p": 1.5,
+   "df": 2,
+   "win": 4,
+   "min": 3
+  },
+  "aliases": {
+   "list": [
+    [
+     "chungus69",
+     "Jimmy"
+    ],
+    [
+     "jayz",
+     "Joey"
+    ],
+    [
+     "rip george",
+     "Austin"
+    ],
+    [
+     "jlewbs",
+     "Josh L"
+    ],
+    [
+     "julionnnaaa",
+     "Chuck"
+    ],
+    [
+     "johnwilksbooth",
+     "Drew"
+    ],
+    [
+     "cashcab",
+     "Dom"
+    ],
+    [
+     "reltih was right",
+     "Matt"
+    ],
+    [
+     "dr rick marshall",
+     "Ryan"
+    ],
+    [
+     "drippy flow god",
+     "Alex"
+    ],
+    [
+     "corpse",
+     "Josh S"
+    ],
+    [
+     "sir tuff",
+     "Matt M"
+    ],
+    [
+     "toilet lord",
+     "RJ"
+    ]
+   ]
+  },
+  "adjust": {
+   "list": []
+  }
+ }
+}
