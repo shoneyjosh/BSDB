@@ -83,8 +83,9 @@ export function getPastWinners() {
 }
 
 // Everyone tied for the top score wins.
+// Everyone tied for the top score wins, but nobody wins with a score of zero.
 function findBest(players, stat) {
-  const scored = players.filter((player) => Number.isFinite(player[stat]));
+  const scored = players.filter((player) => player[stat] > 0);
   const best = Math.max(...scored.map((player) => player[stat]));
   const isTied = (player) => Math.abs(player[stat] - best) < 1e-9;
   return { value: best, names: scored.filter(isTied).map((player) => player.name) };
