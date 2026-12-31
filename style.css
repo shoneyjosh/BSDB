@@ -601,7 +601,7 @@ td .number-input { width: 58px; text-align: right; }
 /* ---------- Screen sizes ---------- */
 
 @media (min-width: 900px) {
-  .tiles { grid-template-columns: repeat(5, 1fr); }
+  .tiles { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (max-width: 1250px) {

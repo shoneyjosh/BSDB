@@ -25,6 +25,8 @@ export const playerPage = {
     if (!player) return '<div class="panel padded">Player not found.</div>';
 
     const weeklyWins = getWeeklyWins(player.name);
+    const ratingWins = weeklyWins.filter(({ stat }) => stat === 'rating');
+    const pointsWins = weeklyWins.filter(({ stat }) => stat === 'points');
     const tiles = [
       ['Rating', formatDecimal(player.rating)],
       ['Rating rank', player.ratingRank ? `#${player.ratingRank}` : 'Unranked'],
@@ -39,7 +41,8 @@ export const playerPage = {
       ['Defuses', player.defuses],
       ['Defuses / round', formatDecimal(player.defusesPerRound)],
       ...AWARDS.map(({ key, label, icon }) => [`${icon} ${label}`, player[key]]),
-      ['🏆 Weekly wins', weeklyWins.length],
+      ['🏆 Rating weekly wins', ratingWins.length],
+      ['🏆 Points weekly wins', pointsWins.length],
     ];
     const mostPlayed = (records) => [...records.values()].sort((a, b) => b.games - a.games);
 
@@ -62,7 +65,10 @@ export const playerPage = {
           ${renderRecords('Opponent', mostPlayed(player.opponents), playerLink)}
         </section>
       </div>
-      ${weeklyWins.length ? renderWeeklyWins(weeklyWins) : ''}
+      <div class="two-columns">
+        ${renderWeeklyWins('Rating', ratingWins, formatDecimal)}
+        ${renderWeeklyWins('Points', pointsWins, formatPoints)}
+      </div>
       <button class="button secondary" id="back">← Back</button>`;
   },
 
@@ -78,19 +84,18 @@ export const playerPage = {
   },
 };
 
-function renderWeeklyWins(weeklyWins) {
-  const rows = weeklyWins.map(({ start, stat, value }) => `
+function renderWeeklyWins(name, wins, formatScore) {
+  const rows = wins.map(({ start, value }) => `
     <tr>
       <td>${formatWeek(start)}</td>
-      <td>${stat === 'rating' ? 'Best rating' : 'Most points'}</td>
-      <td>${stat === 'rating' ? formatDecimal(value) : formatPoints(value)}</td>
+      <td>${formatScore(value)}</td>
     </tr>`);
   return `
     <section class="panel padded scroll">
-      <h3>🏆 Weekly wins</h3>
+      <h3>🏆 ${name} weekly wins</h3>
       <table>
-        <thead><tr><th>Week</th><th>Won</th><th>Score</th></tr></thead>
-        <tbody>${rows.join('')}</tbody>
+        <thead><tr><th>Week</th><th>${name}</th></tr></thead>
+        <tbody>${rows.join('') || '<tr><td class="empty" colspan="2">None yet.</td></tr>'}</tbody>
       </table>
     </section>`;
 }
